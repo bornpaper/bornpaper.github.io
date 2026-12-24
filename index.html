@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-page="letter" data-watermark="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BornPaper — The Day You Were Born | Personalized Vintage Birthday Newspaper</title>
+  <meta name="description" content="Turn a birth date into a vintage front-page keepsake newspaper. Add a photo, a personal note and real facts from the year you were born — 100% in your browser.">
+  <meta name="theme-color" content="#1c1712">
+  <meta property="og:title" content="BornPaper — The Day You Were Born">
+  <meta property="og:description" content="A personalized vintage birthday newspaper, made in your browser. Your photos never leave your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bornpaper.github.io/">
+  <meta property="og:site_name" content="BornPaper">
+  <link rel="canonical" href="https://bornpaper.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23f6f0e4'/%3E%3Crect x='5' y='5' width='54' height='54' rx='4' fill='none' stroke='%23231d16' stroke-width='3'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='40' fill='%23231d16'%3ED%3C/text%3E%3C/svg%3E">
+  <script>
+    // Preload the three above-the-fold fonts on http(s). Browsers block crossorigin
+    // font preloads from file://, so skip the hints there (@font-face still loads).
+    if (location.protocol !== 'file:') {
+      document.write(
+        '<link rel="preload" href="assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>' +
+        '<link rel="preload" href="assets/fonts/OldStandard-Regular.woff2" as="font" type="font/woff2" crossorigin>' +
+        '<link rel="preload" href="assets/fonts/UnifrakturCook-Bold.woff2" as="font" type="font/woff2" crossorigin>'
+      );
+    }
+  </script>
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "BornPaper",
+        "url": "https://bornpaper.github.io/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any modern browser",
+        "description": "A private, browser-only generator for personalized vintage birthday newspapers. Add a photo, a message and verified facts from your birth year, then print or save as PDF.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free preview with watermark; clean HD PDF unlock planned at $9.99 one-time." },
+        "featureList": ["Runs 100% in the browser", "Photos never leave the device", "US Letter and A4 print-ready layout", "Editable front-page fact cards"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my photos uploaded anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. BornPaper runs entirely in your browser. Your photo is read locally on your device and is never sent to a server — no account, no upload, no tracking." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get the print-ready PDF?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Click Print / Save as PDF and choose Save as PDF in your browser's print dialog. Select US Letter or A4 first so the page matches your paper, and keep the scale at 100%." }
+          },
+          {
+            "@type": "Question",
+            "name": "What paper and print settings should I use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Print at 100% scale on US Letter or A4. For a keepsake, 200–300 gsm matte or cotton paper looks lovely. Turn on Background graphics in the print dialog so the warm newsprint tone and photo filters come through." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#preview">Skip to front-page preview</a>
+
+  <div class="app">
+    <header class="topbar" id="topbar">
+      <div class="brand" aria-label="BornPaper">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-copy">
+          <span class="brand-name">BornPaper</span>
+          <span class="brand-sub">The Day You Were Born</span>
+        </span>
+      </div>
+
+      <p class="privacy-badge" id="privacy-badge">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.6v6.1c0 4.6 3.1 8.5 7.5 9.8 4.4-1.3 7.5-5.2 7.5-9.8V5.6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.6 12 2.3 2.4 4.5-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>100% private</strong> · Your photos never leave your device</span>
+      </p>
+
+      <div class="topbar-actions">
+        <label class="demo-switch" for="watermark-toggle" title="Prototype demo: preview the watermark-free print before checkout exists.">
+          <input type="checkbox" id="watermark-toggle" role="switch">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="demo-switch-label">Demo: Remove watermark</span>
+        </label>
+        <button type="button" class="btn btn-outline-light" id="print-top">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Print / Save as PDF
+        </button>
+        <button type="button" class="btn btn-gold" id="unlock-top">Unlock Clean HD PDF — $9.99<span class="hide-sm"> One-Time</span></button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="editor-panel" aria-label="Customize your newspaper">
+        <button type="button" class="editor-toggle" id="editor-toggle" aria-expanded="true" aria-controls="editor-body">
+          <span class="editor-toggle-copy">
+            <span class="editor-toggle-title">Customize your front page</span>
+            <span class="editor-toggle-summary" id="editor-summary">Sarah Mitchell · 50th Birthday · 1976</span>
+          </span>
+          <svg class="ico chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="editor-body" id="editor-body">
+          <form id="editor-form" novalidate autocomplete="off">
+            <section class="form-section" aria-labelledby="sec-celebrant">
+              <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-celebrant">The Celebrant</h2></div>
+              <div class="field">
+                <label for="name">Name of the guest of honor</label>
+                <input id="name" name="name" type="text" value="Sarah Mitchell" maxlength="36" autocomplete="off" placeholder="e.g. Sarah Mitchell" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="birthdate">Birth date</label>
+                <input id="birthdate" name="birthdate" type="date" value="1976-06-14" min="1900-01-01">
+                <div class="date-chips" aria-live="polite">
+                  <span class="chip chip-sage" id="chip-weekday">Born on a Monday</span>
+                  <span class="chip chip-red" id="chip-age">50th Birthday</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-frontpage">
+              <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-frontpage">The Front Page</h2></div>
+              <div class="field">
+                <label for="template">Headline style</label>
+                <select id="template" name="template">
+                  <option value="day" selected>The Day You Were Born</option>
+                  <option value="birthday">Birthday Edition</option>
+                  <option value="retirement">Retirement Chronicle</option>
+                  <option value="anniversary">Anniversary Post</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="subtitle">Subtitle / deck <span class="opt">optional</span></label>
+                <input id="subtitle" name="subtitle" type="text" maxlength="120" autocomplete="off" placeholder="Leave empty for a suggested subtitle" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="message">Personal message <span class="opt">optional</span></label>
+                <textarea id="message" name="message" rows="4" maxlength="480" placeholder="Leave empty for a suggested birthday wish — or write your own."></textarea>
+                <div class="field-foot"><span id="message-count">0 / 480</span><span>Appears in the Editorial Note box.</span></div>
+              </div>
+              <div class="field">
+                <label for="signature">Signed by <span class="opt">optional</span></label>
+                <input id="signature" name="signature" type="text" maxlength="44" autocomplete="off" placeholder="With love, your family" spellcheck="false">
+              </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-photo">
+              <div class="section-head"><span class="step-num" aria-hidden="true">03</span><h2 id="sec-photo">The Photograph</h2></div>
+
+              <label class="upload-zone" id="upload-zone" for="photo-input">
+                <svg class="ico upload-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2.5M12 15V3.5M7.5 8 12 3.5 16.5 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="upload-main">Choose a photo</span>
+                <span class="upload-hint">or drop a JPG, PNG or WebP here</span>
+                <input type="file" id="photo-input" accept="image/png,image/jpeg,image/webp,image/gif" class="sr-only">
+              </label>
+              <p class="photo-status" id="photo-status" role="status" aria-live="polite"></p>
+
+              <div class="photo-loaded" id="photo-loaded" hidden>
+                <img id="photo-thumb" class="photo-thumb" alt="Uploaded photo thumbnail">
+                <div class="photo-loaded-copy">
+                  <span class="photo-name" id="photo-name">photo.jpg</span>
+                  <span class="photo-ok">Local only · never uploaded</span>
+                </div>
+                <button type="button" class="link-btn" id="remove-photo">Remove</button>
+              </div>
+
+              <fieldset class="field filter-field">
+                <legend>Photo style</legend>
+                <div class="seg seg-3">
+                  <label class="seg-opt"><input type="radio" name="filter" value="original" checked><span>Original</span></label>
+                  <label class="seg-opt"><input type="radio" name="filter" value="sepia"><span>Sepia</span></label>
+                  <label class="seg-opt"><input type="radio" name="filter" value="bw"><span>B&amp;W</span></label>
+                </div>
+              </fieldset>
+
+              <p class="privacy-line">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                Read locally in your browser. Nothing is uploaded — ever.
+              </p>
+            </section>
+
+            <section class="form-section" aria-labelledby="sec-history">
+              <div class="section-head"><span class="step-num" aria-hidden="true">04</span><h2 id="sec-history">This Day in History</h2></div>
+              <div class="year-panel">
+                <div class="year-badge" aria-hidden="true">
+                  <span class="year-label">Birth year</span>
+                  <span class="year-value" id="year-value">1976</span>
+                </div>
+                <div class="year-copy">
+                  <p class="year-note" id="year-note">Verified fact pack loaded — real headlines, films, songs and prices from 1976.</p>
+                  <p class="year-tip">Every fact card on the front page is yours to edit — click any card and type.</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-soft" id="reset-facts" hidden>Restore verified 1976 facts</button>
+            </section>
+
+            <section class="form-section form-section-last" aria-labelledby="sec-print">
+              <div class="section-head"><span class="step-num" aria-hidden="true">05</span><h2 id="sec-print">Page Size &amp; Print</h2></div>
+              <fieldset class="field">
+                <legend>Paper size</legend>
+                <div class="seg seg-2">
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="letter" checked><span><b>US Letter</b><small>8.5 × 11 in</small></span></label>
+                  <label class="seg-opt"><input type="radio" name="pagesize" value="a4"><span><b>A4</b><small>210 × 297 mm</small></span></label>
+                </div>
+              </fieldset>
+              <button type="button" class="btn btn-primary btn-print" id="print-side">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9M7 18H4.5V9h15v9H17M7 14h10v6.5H7V14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                Print / Save as PDF
+              </button>
+              <p class="print-note">
+                <span class="lock-dot" aria-hidden="true">●</span>
+                Free preview carries a light watermark.
+                <button type="button" class="link-btn" id="unlock-side">Unlock clean PDF — $9.99</button>
+              </p>
+              <p class="sidebar-fineprint">No account. No server. Your draft stays only in this browser.</p>
+              <button type="button" class="link-btn reset-sample" id="reset-sample">Reset sample</button>
+            </section>
+          </form>
+        </div>
+      </aside>
+
+      <main class="preview-stage" id="preview">
+        <div class="stage-head screen-only">
+          <span class="stage-title">Live front-page preview</span>
+          <span class="stage-hint">Click any text on the page to edit it</span>
+          <span class="stage-state" id="stage-state">PREVIEW · WATERMARK ON</span>
+        </div>
+
+        <div class="paper-frame" id="paper-frame">
+          <article class="paper" id="paper" aria-label="Birthday newspaper front-page preview">
+            <div class="paper-texture" aria-hidden="true"></div>
+            <div class="watermark" aria-hidden="true">
+              <span>PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER</span>
+              <span>PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER</span>
+              <span>PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER</span>
+              <span>PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER</span>
+              <span>PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER · PREVIEW · BORNPAPER</span>
+            </div>
+
+            <header class="masthead">
+              <div class="folio">
+                <span>VOL. I · No. 1</span>
+                <span class="folio-center">★ A Keepsake Edition ★</span>
+                <span>PRICE · ONE BIRTHDAY</span>
+              </div>
+              <div class="masthead-word">BornPaper</div>
+              <div class="masthead-tag">The Day You Were Born · A Personal Newspaper of Record · Printed Locally, Kept Forever</div>
+              <div class="rule-double" aria-hidden="true"></div>
+            </header>
+
+            <div class="dateline">
+              <span id="dateline-born">BORN: Monday, June 14, 1976</span>
+              <span class="dateline-center">SPECIAL EDITION</span>
+              <span id="dateline-occasion">CELEBRATING: 50th Birthday</span>
+            </div>
+
+            <section class="headline-block">
+              <div class="kicker"><span id="kicker-text">A Keepsake Birthday Edition</span></div>
+              <h1 class="headline" id="headline">The Day You Were Born</h1>
+              <p class="subhead" id="subhead" contenteditable="true" spellcheck="false" role="textbox" aria-label="Subtitle (editable)" data-field="subtitle" data-max="120" data-placeholder="Add a subtitle…"></p>
+              <div class="byline">
+                <span>Special to BornPaper</span>
+                <span class="byline-orn" aria-hidden="true">❦</span>
+                <span id="byline-name">Sarah Mitchell · 50th Birthday</span>
+              </div>
+            </section>
+
+            <div class="main-grid">
+              <aside class="numbers-col" aria-label="By the numbers">
+                <section class="box numbers-box">
+                  <h2 class="box-title">By the Numbers</h2>
+                  <p class="box-sub" id="numbers-sub">What things cost in 1976</p>
+                  <div class="stat">
+                    <span class="stat-value" contenteditable="true" spellcheck="false" role="textbox" aria-label="Gasoline price (editable)" data-field="num-gas" data-max="8" data-placeholder="—">59¢</span>
+                    <span class="stat-label">per gallon of gas</span>
+                    <span class="stat-note">U.S. average, regular</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-value" contenteditable="true" spellcheck="false" role="textbox" aria-label="First-class stamp price (editable)" data-field="num-stamp" data-max="8" data-placeholder="—">13¢</span>
+                    <span class="stat-label">first-class stamp</span>
+                    <span class="stat-note">one-ounce letter</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-value" contenteditable="true" spellcheck="false" role="textbox" aria-label="Minimum wage (editable)" data-field="num-wage" data-max="8" data-placeholder="—">$2.30</span>
+                    <span class="stat-label">minimum wage</span>
+                    <span class="stat-note">per hour, federal</span>
+                  </div>
+                  <p class="source-note">Sources: EIA · USPS · U.S. Dept. of Labor</p>
+                </section>
+
+                <section class="box life-box">
+                  <h2 class="box-title box-title-plain">A Life in Numbers</h2>
+                  <div class="life-row"><span>Age today</span><b id="life-age">50</b></div>
+                  <div class="life-row"><span>Born on a</span><b id="life-weekday">Monday</b></div>
+                  <div class="life-row"><span>Days on Earth</span><b id="life-days">18,459</b></div>
+                  <div class="life-row"><span>Edition No.</span><b id="life-edition">001976</b></div>
+                </section>
+
+                <section class="box about-box">
+                  <h2 class="box-title box-title-plain">A Note on This Edition</h2>
+                  <p class="about-text">Typeset at home, from memories and a few well-kept facts. No two editions are ever the same — just like the person on the front page.</p>
+                  <p class="about-orn" aria-hidden="true">❦</p>
+                </section>
+
+                <div class="stamp-seal" aria-hidden="true">
+                  <span class="seal-top">EXTRA!</span>
+                  <span class="seal-stars">★ ★ ★</span>
+                  <span class="seal-mid">EXTRA!</span>
+                  <span class="seal-small">READ ALL ABOUT IT</span>
+                </div>
+              </aside>
+
+              <figure class="photo-figure">
+                <div class="photo-frame">
+                  <div class="photo-clip">
+                    <img id="photo-img" class="photo-img filter-original" alt="Photo of Sarah Mitchell" hidden>
+                    <div class="photo-placeholder" id="photo-placeholder" aria-hidden="true">
+                      <svg viewBox="0 0 1120 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vintage engraved illustration placeholder">
+                        <defs>
+                          <linearGradient id="phSky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#f1e8d5"/>
+                            <stop offset="0.7" stop-color="#e7dac0"/>
+                            <stop offset="1" stop-color="#dcc9a7"/>
+                          </linearGradient>
+                          <radialGradient id="phGlow" cx="50%" cy="52%" r="55%">
+                            <stop offset="0" stop-color="#fbf6e9" stop-opacity="0.95"/>
+                            <stop offset="0.55" stop-color="#f3e9d2" stop-opacity="0.55"/>
+                            <stop offset="1" stop-color="#f3e9d2" stop-opacity="0"/>
+                          </radialGradient>
+                          <pattern id="phHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                            <line x1="0" y1="0" x2="0" y2="6" stroke="#3e3122" stroke-width="1.1" opacity="0.42"/>
+                          </pattern>
+                          <pattern id="phHatchDense" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                            <line x1="0" y1="0" x2="0" y2="4" stroke="#33281c" stroke-width="1" opacity="0.55"/>
+                          </pattern>
+                          <pattern id="phLines" width="5" height="5" patternUnits="userSpaceOnUse">
+                            <line x1="0" y1="0" x2="5" y2="0" stroke="#4a3a28" stroke-width="0.7" opacity="0.3"/>
+                          </pattern>
+                          <clipPath id="phBalloonClip">
+                            <path d="M560 46 C 503 46 466 96 466 148 C 466 194 508 222 528 246 L 592 246 C 612 222 654 194 654 148 C 654 96 617 46 560 46 Z"/>
+                          </clipPath>
+                        </defs>
+
+                        <rect x="0" y="0" width="1120" height="430" fill="url(#phSky)"/>
+                        <rect x="0" y="0" width="1120" height="430" fill="url(#phGlow)"/>
+
+                        <!-- sunburst -->
+                        <g stroke="#4a3a28" stroke-width="1.4" opacity="0.5">
+                          <line x1="560" y1="154" x2="560" y2="8"/>
+                          <line x1="560" y1="154" x2="470" y2="10"/>
+                          <line x1="560" y1="154" x2="650" y2="10"/>
+                          <line x1="560" y1="154" x2="370" y2="24"/>
+                          <line x1="560" y1="154" x2="750" y2="24"/>
+                          <line x1="560" y1="154" x2="272" y2="58"/>
+                          <line x1="560" y1="154" x2="848" y2="58"/>
+                          <line x1="560" y1="154" x2="186" y2="112"/>
+                          <line x1="560" y1="154" x2="934" y2="112"/>
+                          <line x1="560" y1="154" x2="120" y2="190"/>
+                          <line x1="560" y1="154" x2="1000" y2="190"/>
+                          <line x1="560" y1="154" x2="86" y2="292"/>
+                          <line x1="560" y1="154" x2="1034" y2="292"/>
+                        </g>
+                        <circle cx="560" cy="154" r="168" fill="none" stroke="#4a3a28" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.55"/>
+                        <circle cx="560" cy="154" r="212" fill="none" stroke="#4a3a28" stroke-width="1" opacity="0.28"/>
+
+                        <!-- clouds -->
+                        <g fill="#f3ebd9" stroke="#4a3a28" stroke-width="1.6" opacity="0.9">
+                          <path d="M92 186 c 4 -22 30 -32 48 -22 c 8 -20 40 -22 50 -2 c 18 -8 40 2 42 22 c 14 2 16 20 2 24 H 96 c -16 -2 -16 -18 -4 -22 Z"/>
+                          <path d="M876 148 c 4 -20 28 -28 44 -18 c 8 -18 38 -20 46 -2 c 18 -6 36 4 38 20 c 12 2 14 18 2 22 H 880 c -14 -2 -14 -16 -4 -22 Z"/>
+                          <path d="M760 262 c 2 -14 20 -20 32 -12 c 6 -12 28 -14 34 0 c 12 -4 26 4 26 16 c 8 2 8 12 0 14 H 764 c -10 -2 -8 -14 -4 -18 Z" opacity="0.8"/>
+                        </g>
+                        <path d="M92 186 c 20 8 82 8 142 0 M876 148 c 18 8 72 8 130 0" fill="none" stroke="#4a3a28" stroke-width="1" opacity="0.35" stroke-dasharray="3 4"/>
+
+                        <!-- birds -->
+                        <g fill="none" stroke="#3a2e20" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                          <path d="M238 112 q 10 -12 20 0 q 10 -12 20 0"/>
+                          <path d="M300 92 q 8 -10 16 0 q 8 -10 16 0"/>
+                          <path d="M846 214 q 9 -11 18 0 q 9 -11 18 0"/>
+                        </g>
+
+                        <!-- rolling hills -->
+                        <path d="M0 352 C 150 300 290 318 420 344 C 560 372 700 320 840 334 C 960 346 1040 334 1120 312 L 1120 430 L 0 430 Z" fill="#dccaa8" stroke="#3e3122" stroke-width="2"/>
+                        <path d="M0 352 C 150 300 290 318 420 344 C 560 372 700 320 840 334 C 960 346 1040 334 1120 312 L 1120 430 L 0 430 Z" fill="url(#phHatch)" opacity="0.65"/>
+                        <path d="M0 388 C 180 348 330 372 500 392 C 690 414 860 366 1120 362 L 1120 430 L 0 430 Z" fill="#cbb58f" stroke="#3e3122" stroke-width="2"/>
+                        <path d="M0 388 C 180 348 330 372 500 392 C 690 414 860 366 1120 362 L 1120 430 L 0 430 Z" fill="url(#phHatchDense)" opacity="0.55"/>
+
+                        <!-- hot-air balloon -->
+                        <g>
+                          <path d="M528 246 L 543 288 M592 246 L 577 288 M560 246 L 560 288" stroke="#2e2519" stroke-width="2" fill="none"/>
+                          <rect x="538" y="286" width="44" height="30" rx="3" fill="#cdb48a" stroke="#2e2519" stroke-width="2.4"/>
+                          <rect x="538" y="286" width="44" height="30" rx="3" fill="url(#phHatchDense)" opacity="0.7"/>
+                          <path d="M536 292 h48 M536 310 h48" stroke="#2e2519" stroke-width="1.6" opacity="0.8"/>
+                          <path d="M560 46 C 503 46 466 96 466 148 C 466 194 508 222 528 246 L 592 246 C 612 222 654 194 654 148 C 654 96 617 46 560 46 Z" fill="#f0e5cf" stroke="#2b2217" stroke-width="3.2"/>
+                          <g clip-path="url(#phBalloonClip)">
+                            <rect x="466" y="46" width="30" height="210" fill="#c9ae7f"/>
+                            <rect x="466" y="46" width="30" height="210" fill="url(#phHatchDense)" opacity="0.75"/>
+                            <rect x="560" y="46" width="32" height="210" fill="#b8422f" opacity="0.72"/>
+                            <rect x="560" y="46" width="32" height="210" fill="url(#phHatchDense)" opacity="0.5"/>
+                            <rect x="624" y="46" width="30" height="210" fill="#c9ae7f"/>
+                            <rect x="624" y="46" width="30" height="210" fill="url(#phHatchDense)" opacity="0.75"/>
+                            <path d="M486 46 C 520 110 516 190 528 246 M634 46 C 600 110 604 190 592 246 M532 46 C 545 110 545 190 546 246 M588 46 C 575 110 575 190 574 246" fill="none" stroke="#2b2217" stroke-width="2.2"/>
+                            <path d="M466 128 C 520 112 600 112 654 128 M466 172 C 520 186 600 186 654 172" fill="none" stroke="#2b2217" stroke-width="1.8" opacity="0.75"/>
+                          </g>
+                          <circle cx="560" cy="40" r="7" fill="#b8422f" stroke="#2b2217" stroke-width="2"/>
+                        </g>
+
+                        <!-- ribbon banner -->
+                        <g>
+                          <path d="M330 356 L 372 356 L 372 398 L 330 398 L 346 377 Z" fill="#e9dcc2" stroke="#2b2217" stroke-width="2.6"/>
+                          <path d="M790 356 L 748 356 L 748 398 L 790 398 L 774 377 Z" fill="#e9dcc2" stroke="#2b2217" stroke-width="2.6"/>
+                          <rect x="360" y="350" width="400" height="52" fill="#f6efdf" stroke="#2b2217" stroke-width="3"/>
+                          <rect x="367" y="357" width="386" height="38" fill="none" stroke="#2b2217" stroke-width="1" opacity="0.65"/>
+                          <text x="560" y="385" text-anchor="middle" font-family="'Old Standard TT', Georgia, serif" font-size="24" font-weight="700" letter-spacing="6" fill="#2b2217">A LIFE BEGINS</text>
+                        </g>
+
+                        <!-- stars -->
+                        <g fill="#3a2e20" opacity="0.8">
+                          <path d="M170 66 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/>
+                          <path d="M950 82 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+                          <path d="M258 236 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+                          <path d="M884 262 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+                          <path d="M124 260 l 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z"/>
+                        </g>
+
+                        <!-- frame -->
+                        <rect x="10" y="10" width="1100" height="410" fill="none" stroke="#2b2217" stroke-width="3"/>
+                        <rect x="18" y="18" width="1084" height="394" fill="none" stroke="#2b2217" stroke-width="1"/>
+                        <rect x="0" y="0" width="1120" height="430" fill="url(#phLines)" opacity="0.35"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="photo-caption">
+                  <span class="caption-lead" id="caption-lead" contenteditable="true" spellcheck="false" role="textbox" aria-label="Photo caption (editable)" data-field="caption" data-max="80" data-placeholder="Add a caption…">A cherished memory of Sarah Mitchell.</span>
+                  <span class="caption-credit">From the family album</span>
+                </figcaption>
+              </figure>
+
+              <section class="born-section" aria-label="Born this year">
+                <div class="section-banner">
+                  <span>Born This Year</span>
+                  <span class="banner-dot" aria-hidden="true">✦</span>
+                  <span class="banner-year" id="born-year">1976</span>
+                </div>
+                <div class="born-grid">
+                  <article class="card headlines-card">
+                    <h3 class="card-kicker">The Headlines</h3>
+                    <div class="headline-item">
+                      <span class="item-date" contenteditable="true" spellcheck="false" role="textbox" aria-label="First headline date (editable)" data-field="h1-date" data-max="14" data-placeholder="Month DD">Jul 4</span>
+                      <p class="item-text" contenteditable="true" spellcheck="false" role="textbox" aria-label="First headline text (editable)" data-field="h1-text" data-max="150" data-placeholder="Add a headline from your birth year…">The United States celebrates its Bicentennial — 200 years since the Declaration of Independence.</p>
+                    </div>
+                    <div class="headline-item">
+                      <span class="item-date" contenteditable="true" spellcheck="false" role="textbox" aria-label="Second headline date (editable)" data-field="h2-date" data-max="14" data-placeholder="Month DD">Jul 20</span>
+                      <p class="item-text" contenteditable="true" spellcheck="false" role="textbox" aria-label="Second headline text (editable)" data-field="h2-text" data-max="150" data-placeholder="Add another memorable moment…">NASA’s Viking 1 lander touches down on Mars and sends back the first close-up photos from the surface.</p>
+                    </div>
+                  </article>
+                  <article class="card movie-card">
+                    <h3 class="card-kicker">At the Movies</h3>
+                    <p class="card-title" contenteditable="true" spellcheck="false" role="textbox" aria-label="Film title (editable)" data-field="movie-title" data-max="48" data-placeholder="The year’s big film…">Rocky</p>
+                    <p class="card-note" contenteditable="true" spellcheck="false" role="textbox" aria-label="Film note (editable)" data-field="movie-note" data-max="72" data-placeholder="Director or award…">Best Picture of 1976 — directed by John G. Avildsen</p>
+                  </article>
+                  <article class="card radio-card">
+                    <h3 class="card-kicker">On the Radio</h3>
+                    <p class="card-title" contenteditable="true" spellcheck="false" role="textbox" aria-label="Song title (editable)" data-field="song-title" data-max="48" data-placeholder="The year’s top song…">Silly Love Songs</p>
+                    <p class="card-note" contenteditable="true" spellcheck="false" role="textbox" aria-label="Song note (editable)" data-field="song-note" data-max="72" data-placeholder="Artist or chart note…">Wings · No. 1 on Billboard’s year-end Hot 100</p>
+                  </article>
+                </div>
+              </section>
+
+              <section class="editorial" aria-label="Editorial note">
+                <div class="editorial-head">
+                  <span class="editorial-kicker">Editorial Note</span>
+                  <span class="editorial-orn" aria-hidden="true">❦ ❦ ❦</span>
+                </div>
+                <p class="editorial-body" id="editorial-body" contenteditable="true" spellcheck="false" role="textbox" aria-label="Personal message (editable)" data-field="message" data-max="480" data-placeholder="Write your personal message…"></p>
+                <p class="editorial-sign" id="editorial-sign">With love, your family</p>
+              </section>
+            </div>
+
+            <footer class="paper-footer">
+              <span>BornPaper · Keepsake Edition</span>
+              <span>Printed locally · No servers, no uploads</span>
+              <span>Page 1 of 1</span>
+            </footer>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <footer class="page-footer" id="faq">
+      <div class="faq-wrap">
+        <div class="footer-brand-row">
+          <span class="footer-mark">BornPaper</span>
+          <span class="footer-note">A personal newspaper of record — made at home, kept forever.</span>
+        </div>
+        <h2 class="faq-title">Questions, answered</h2>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Are my photos uploaded anywhere?</summary>
+            <p>No. BornPaper runs entirely in your browser. Your photo is read locally on your device and is never sent to a server — no account, no upload, no tracking.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I get the print-ready PDF?</summary>
+            <p>Click “Print / Save as PDF” and choose “Save as PDF” in your browser’s print dialog. Pick US Letter or A4 first so the page matches your paper, and keep scale at 100%.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What paper and settings should I print on?</summary>
+            <p>For a keepsake, print at 100% on US Letter or A4 — 200–300 gsm matte or cotton paper looks lovely. Switch on “Background graphics” in the print dialog so the warm newsprint tone and photo filters come through.</p>
+          </details>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 BornPaper · MVP prototype — everything runs on this device.</span>
+          <span>Zero servers · Zero uploads · Zero accounts</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Unlock modal (MVP prototype — no payment is processed) -->
+  <div class="modal-backdrop" id="unlock-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+      <div class="modal-seal" aria-hidden="true">BORNPAPER</div>
+      <h2 id="modal-title">Unlock the clean keepsake edition</h2>
+      <p class="modal-sub">One-time purchase, made for printing at home. No account needed.</p>
+
+      <div class="pricing-grid" id="modal-desc">
+        <label class="price-card">
+          <input class="sr-only" type="radio" name="plan" value="single" checked aria-label="Single Edition, $9.99 one-time">
+          <span class="price-badge price-badge-soft">Single keepsake</span>
+          <span class="price-name">Single Edition</span>
+          <span class="price-amount">$9.99</span>
+          <span class="price-unit">one-time · 1 clean PDF</span>
+          <span class="price-feats">
+            <span>✓ Watermark-free HD PDF</span>
+            <span>✓ US Letter or A4, print-ready</span>
+            <span>✓ Personal gifting use</span>
+          </span>
+        </label>
+        <label class="price-card price-card-featured">
+          <input class="sr-only" type="radio" name="plan" value="bundle" aria-label="Gift Bundle, $14.99 one-time, recommended best value">
+          <span class="price-badge price-badge-gold">★ Recommended · Best value</span>
+          <span class="price-name">Gift Bundle</span>
+          <span class="price-amount">$14.99</span>
+          <span class="price-unit">one-time · all 4 templates</span>
+          <span class="price-feats">
+            <span>✓ All 4 front-page templates</span>
+            <span>✓ Unlimited edits &amp; reprints</span>
+            <span>✓ Clean PDFs for every edition</span>
+          </span>
+        </label>
+      </div>
+
+      <p class="modal-keepsake"><strong>Surprise Keepsake</strong> · For Personal Gifting — print it, frame it, or send the clean PDF as a gift.</p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-gold btn-block" id="modal-checkout">Continue to checkout — <span id="checkout-price">$9.99</span> (demo)</button>
+        <button type="button" class="btn btn-ghost btn-block" id="modal-demo-toggle">Demo: Toggle Watermark</button>
+        <button type="button" class="btn btn-ghost btn-block" id="modal-close-2">Back to preview</button>
+      </div>
+      <p class="modal-ref" id="modal-ref-note">Checkout return field (reserved): <code id="modal-ref-value">ref</code></p>
+
+      <div class="modal-note">
+        <strong>MVP prototype — no payment is taken here.</strong>
+        In the live product, this button opens a secure Stripe or Lemon Squeezy checkout and the receipt unlocks the clean file. The reserved return field carries <code>ref</code> through checkout so shared links can be credited. For now, preview the clean print yourself with the demo switch above.
+      </div>
+      <p class="modal-status" id="modal-status">Current state: <b>Watermark on</b> (free preview)</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
