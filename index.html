@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-page="letter" data-watermark="on">
+<html lang="en" data-page="letter" data-watermark="on" data-theme="classic">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BornPaper — The Day You Were Born | Personalized Vintage Birthday Newspaper</title>
-  <meta name="description" content="Turn a birth date into a vintage front-page keepsake newspaper. Add a photo, a personal note and real facts from the year you were born — 100% in your browser.">
+  <meta name="description" content="Turn a birth date into a vintage front-page keepsake newspaper. Pick from 8 themes and 4 occasion editions, with verified facts from 28 years (1960–2005) — 100% in your browser.">
   <meta name="theme-color" content="#1c1712">
   <meta property="og:title" content="BornPaper — The Day You Were Born">
   <meta property="og:description" content="A personalized vintage birthday newspaper, made in your browser. Your photos never leave your device.">
@@ -36,9 +36,9 @@
         "url": "https://bornpaper.github.io/",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Any modern browser",
-        "description": "A private, browser-only generator for personalized vintage birthday newspapers. Add a photo, a message and verified facts from your birth year, then print or save as PDF.",
+        "description": "A private, browser-only generator for personalized vintage birthday newspapers. Choose from 8 themes, 4 occasion editions and verified facts from 28 years, add a photo and message, then print or save as PDF.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free preview with watermark; clean HD PDF unlock planned at $9.99 one-time." },
-        "featureList": ["Runs 100% in the browser", "Photos never leave the device", "US Letter and A4 print-ready layout", "Editable front-page fact cards"]
+        "featureList": ["Runs 100% in the browser", "Photos never leave the device", "8 newspaper themes and 4 occasion editions", "28 verified fact-pack years (1960–2005)", "One-click edition presets and URL deep links", "US Letter and A4 print-ready layout", "Editable front-page fact cards"]
       },
       {
         "@type": "FAQPage",
@@ -107,6 +107,53 @@
         </button>
 
         <div class="editor-body" id="editor-body">
+          <section class="form-section quick-editions" aria-labelledby="sec-quick">
+            <div class="section-head"><span class="step-num" aria-hidden="true">00</span><h2 id="sec-quick">One-Click Editions</h2></div>
+            <p class="quick-hint">Fill a complete front page with verified facts — then just change the name and date.</p>
+            <div class="quick-grid" id="quick-grid">
+              <button type="button" class="quick-btn" data-preset="1976">1976 · 50th</button>
+              <button type="button" class="quick-btn" data-preset="1986">1986 · 40th</button>
+              <button type="button" class="quick-btn" data-preset="1996">1996 · 30th</button>
+              <button type="button" class="quick-btn" data-preset="anniversary">Anniversary</button>
+              <button type="button" class="quick-btn" data-preset="retirement">Retirement</button>
+              <button type="button" class="quick-btn" data-preset="baby">New Baby</button>
+            </div>
+            <div class="quick-year-row">
+              <span class="quick-year-label" id="quick-years-label">Or pick a year</span>
+              <div class="year-chips" id="year-chips" role="group" aria-labelledby="quick-years-label">
+                <!-- QUICK-YEARS:START -->
+                <button type="button" class="year-chip" data-quick-year="1960">1960</button>
+                <button type="button" class="year-chip" data-quick-year="1963">1963</button>
+                <button type="button" class="year-chip" data-quick-year="1965">1965</button>
+                <button type="button" class="year-chip" data-quick-year="1966">1966</button>
+                <button type="button" class="year-chip" data-quick-year="1970">1970</button>
+                <button type="button" class="year-chip" data-quick-year="1975">1975</button>
+                <button type="button" class="year-chip" data-quick-year="1976">1976</button>
+                <button type="button" class="year-chip" data-quick-year="1980">1980</button>
+                <button type="button" class="year-chip" data-quick-year="1981">1981</button>
+                <button type="button" class="year-chip" data-quick-year="1982">1982</button>
+                <button type="button" class="year-chip" data-quick-year="1983">1983</button>
+                <button type="button" class="year-chip" data-quick-year="1984">1984</button>
+                <button type="button" class="year-chip" data-quick-year="1985">1985</button>
+                <button type="button" class="year-chip" data-quick-year="1986">1986</button>
+                <button type="button" class="year-chip" data-quick-year="1987">1987</button>
+                <button type="button" class="year-chip" data-quick-year="1988">1988</button>
+                <button type="button" class="year-chip" data-quick-year="1989">1989</button>
+                <button type="button" class="year-chip" data-quick-year="1990">1990</button>
+                <button type="button" class="year-chip" data-quick-year="1991">1991</button>
+                <button type="button" class="year-chip" data-quick-year="1992">1992</button>
+                <button type="button" class="year-chip" data-quick-year="1994">1994</button>
+                <button type="button" class="year-chip" data-quick-year="1995">1995</button>
+                <button type="button" class="year-chip" data-quick-year="1996">1996</button>
+                <button type="button" class="year-chip" data-quick-year="1998">1998</button>
+                <button type="button" class="year-chip" data-quick-year="1999">1999</button>
+                <button type="button" class="year-chip" data-quick-year="2000">2000</button>
+                <button type="button" class="year-chip" data-quick-year="2001">2001</button>
+                <button type="button" class="year-chip" data-quick-year="2005">2005</button>
+                <!-- QUICK-YEARS:END -->
+              </div>
+            </div>
+          </section>
           <form id="editor-form" novalidate autocomplete="off">
             <section class="form-section" aria-labelledby="sec-celebrant">
               <div class="section-head"><span class="step-num" aria-hidden="true">01</span><h2 id="sec-celebrant">The Celebrant</h2></div>
@@ -117,6 +164,7 @@
               <div class="field">
                 <label for="birthdate">Birth date</label>
                 <input id="birthdate" name="birthdate" type="date" value="1976-06-14" min="1900-01-01">
+                <div class="date-action" id="date-action" aria-live="polite"></div>
                 <div class="date-chips" aria-live="polite">
                   <span class="chip chip-sage" id="chip-weekday">Born on a Monday</span>
                   <span class="chip chip-red" id="chip-age">50th Birthday</span>
@@ -126,15 +174,76 @@
 
             <section class="form-section" aria-labelledby="sec-frontpage">
               <div class="section-head"><span class="step-num" aria-hidden="true">02</span><h2 id="sec-frontpage">The Front Page</h2></div>
-              <div class="field">
-                <label for="template">Headline style</label>
-                <select id="template" name="template">
-                  <option value="day" selected>The Day You Were Born</option>
-                  <option value="birthday">Birthday Edition</option>
-                  <option value="retirement">Retirement Chronicle</option>
-                  <option value="anniversary">Anniversary Post</option>
-                </select>
-              </div>
+              <fieldset class="field occasion-field">
+                <legend id="occasion-legend">Occasion edition</legend>
+                <div class="occasion-picker" role="radiogroup" aria-labelledby="occasion-legend">
+                  <label class="occasion-opt">
+                    <input class="sr-only" type="radio" name="template" value="birthday" checked>
+                    <span class="occasion-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z M2.5 7h19v3h-19z M12 7v13 M12 7c-2.6 0-4.2-1-4.2-2.5C7.8 3.1 9.6 2 12 7c2.4-5 4.2-3.9 4.2-2.5C16.2 6 14.6 7 12 7Z"/></svg></span>
+                    <span class="occasion-copy"><span class="occasion-name">Birthday Edition</span><span class="occasion-sub">The day you were born</span></span>
+                  </label>
+                  <label class="occasion-opt">
+                    <input class="sr-only" type="radio" name="template" value="anniversary">
+                    <span class="occasion-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.6C19 15.6 12 20 12 20Z"/></svg></span>
+                    <span class="occasion-copy"><span class="occasion-name">Anniversary Edition</span><span class="occasion-sub">Years of love</span></span>
+                  </label>
+                  <label class="occasion-opt">
+                    <input class="sr-only" type="radio" name="template" value="retirement">
+                    <span class="occasion-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h16 M7 18a5 5 0 0 1 10 0 M12 3.5v4 M5.4 7.2l2 2 M18.6 7.2l-2 2"/></svg></span>
+                    <span class="occasion-copy"><span class="occasion-name">Retirement Edition</span><span class="occasion-sub">A life well lived</span></span>
+                  </label>
+                  <label class="occasion-opt">
+                    <input class="sr-only" type="radio" name="template" value="baby">
+                    <span class="occasion-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13l-1.5 6h-10z M6 12a6 6 0 0 1 10-4.5 M8.5 20.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z M15.5 20.5a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z"/></svg></span>
+                    <span class="occasion-copy"><span class="occasion-name">Welcome Baby Gazette</span><span class="occasion-sub">A new arrival</span></span>
+                  </label>
+                </div>
+              </fieldset>
+              <fieldset class="field theme-field">
+                <legend id="theme-legend">Newspaper theme <span class="opt">8 presets</span></legend>
+                <div class="theme-picker" role="radiogroup" aria-labelledby="theme-legend">
+                  <label class="theme-opt" data-theme-opt="classic">
+                    <input class="sr-only" type="radio" name="theme" value="classic" checked>
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Classic Cream</span>
+                  </label>
+                  <label class="theme-opt" data-theme-opt="aged">
+                    <input class="sr-only" type="radio" name="theme" value="aged">
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Aged Vintage</span>
+                  </label>
+                  <label class="theme-opt" data-theme-opt="modern">
+                    <input class="sr-only" type="radio" name="theme" value="modern">
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Modern Times</span>
+                  </label>
+                  <label class="theme-opt" data-theme-opt="midnight">
+                    <input class="sr-only" type="radio" name="theme" value="midnight">
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Midnight Special</span>
+                  </label>
+                  <label class="theme-opt" data-theme-opt="rose">
+                    <input class="sr-only" type="radio" name="theme" value="rose">
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Rose Anniversary</span>
+                  </label>
+                  <label class="theme-opt" data-theme-opt="emerald">
+                    <input class="sr-only" type="radio" name="theme" value="emerald">
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Emerald Chronicle</span>
+                  </label>
+                  <label class="theme-opt" data-theme-opt="royal">
+                    <input class="sr-only" type="radio" name="theme" value="royal">
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Royal Gazette</span>
+                  </label>
+                  <label class="theme-opt" data-theme-opt="amber">
+                    <input class="sr-only" type="radio" name="theme" value="amber">
+                    <span class="theme-swatch" aria-hidden="true"><i></i><b></b></span>
+                    <span class="theme-name">Retro Amber</span>
+                  </label>
+                </div>
+              </fieldset>
               <div class="field">
                 <label for="subtitle">Subtitle / deck <span class="opt">optional</span></label>
                 <input id="subtitle" name="subtitle" type="text" maxlength="120" autocomplete="off" placeholder="Leave empty for a suggested subtitle" spellcheck="false">
@@ -194,7 +303,7 @@
                 </div>
                 <div class="year-copy">
                   <p class="year-note" id="year-note">Verified fact pack loaded — real headlines, films, songs and prices from 1976.</p>
-                  <p class="year-tip">Every fact card on the front page is yours to edit — click any card and type.</p>
+                  <p class="year-tip">Verified fact packs cover 28 years from 1960 to 2005. Every fact card is yours to edit — click any card and type.</p>
                 </div>
               </div>
               <button type="button" class="btn btn-soft" id="reset-facts" hidden>Restore verified 1976 facts</button>
@@ -229,6 +338,7 @@
         <div class="stage-head screen-only">
           <span class="stage-title">Live front-page preview</span>
           <span class="stage-hint">Click any text on the page to edit it</span>
+          <span class="stage-theme" id="stage-theme">Classic Cream</span>
           <span class="stage-state" id="stage-state">PREVIEW · WATERMARK ON</span>
         </div>
 
@@ -256,13 +366,13 @@
 
             <div class="dateline">
               <span id="dateline-born">BORN: Monday, June 14, 1976</span>
-              <span class="dateline-center">SPECIAL EDITION</span>
-              <span id="dateline-occasion">CELEBRATING: 50th Birthday</span>
+              <span class="dateline-center" id="dateline-center">SPECIAL EDITION</span>
+              <span id="dateline-occasion">CELEBRATING: 50TH BIRTHDAY</span>
             </div>
 
             <section class="headline-block">
               <div class="kicker"><span id="kicker-text">A Keepsake Birthday Edition</span></div>
-              <h1 class="headline" id="headline">The Day You Were Born</h1>
+              <h1 class="headline" id="headline">Happy 50th Birthday, Sarah Mitchell!</h1>
               <p class="subhead" id="subhead" contenteditable="true" spellcheck="false" role="textbox" aria-label="Subtitle (editable)" data-field="subtitle" data-max="120" data-placeholder="Add a subtitle…"></p>
               <div class="byline">
                 <span>Special to BornPaper</span>
@@ -324,23 +434,23 @@
                       <svg viewBox="0 0 1120 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vintage engraved illustration placeholder">
                         <defs>
                           <linearGradient id="phSky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#f1e8d5"/>
-                            <stop offset="0.7" stop-color="#e7dac0"/>
-                            <stop offset="1" stop-color="#dcc9a7"/>
+                            <stop offset="0" stop-color="var(--ph-sky-1)"/>
+                            <stop offset="0.7" stop-color="var(--ph-sky-2)"/>
+                            <stop offset="1" stop-color="var(--ph-sky-3)"/>
                           </linearGradient>
                           <radialGradient id="phGlow" cx="50%" cy="52%" r="55%">
-                            <stop offset="0" stop-color="#fbf6e9" stop-opacity="0.95"/>
-                            <stop offset="0.55" stop-color="#f3e9d2" stop-opacity="0.55"/>
-                            <stop offset="1" stop-color="#f3e9d2" stop-opacity="0"/>
+                            <stop offset="0" stop-color="var(--ph-glow)" stop-opacity="0.95"/>
+                            <stop offset="0.55" stop-color="var(--ph-glow)" stop-opacity="0.55"/>
+                            <stop offset="1" stop-color="var(--ph-glow)" stop-opacity="0"/>
                           </radialGradient>
                           <pattern id="phHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-                            <line x1="0" y1="0" x2="0" y2="6" stroke="#3e3122" stroke-width="1.1" opacity="0.42"/>
+                            <line x1="0" y1="0" x2="0" y2="6" stroke="var(--ph-stroke)" stroke-width="1.1" opacity="0.42"/>
                           </pattern>
                           <pattern id="phHatchDense" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-                            <line x1="0" y1="0" x2="0" y2="4" stroke="#33281c" stroke-width="1" opacity="0.55"/>
+                            <line x1="0" y1="0" x2="0" y2="4" stroke="var(--ph-stroke)" stroke-width="1" opacity="0.55"/>
                           </pattern>
                           <pattern id="phLines" width="5" height="5" patternUnits="userSpaceOnUse">
-                            <line x1="0" y1="0" x2="5" y2="0" stroke="#4a3a28" stroke-width="0.7" opacity="0.3"/>
+                            <line x1="0" y1="0" x2="5" y2="0" stroke="var(--ph-stroke)" stroke-width="0.7" opacity="0.3"/>
                           </pattern>
                           <clipPath id="phBalloonClip">
                             <path d="M560 46 C 503 46 466 96 466 148 C 466 194 508 222 528 246 L 592 246 C 612 222 654 194 654 148 C 654 96 617 46 560 46 Z"/>
@@ -351,7 +461,7 @@
                         <rect x="0" y="0" width="1120" height="430" fill="url(#phGlow)"/>
 
                         <!-- sunburst -->
-                        <g stroke="#4a3a28" stroke-width="1.4" opacity="0.5">
+                        <g stroke="var(--ph-stroke)" stroke-width="1.4" opacity="0.5">
                           <line x1="560" y1="154" x2="560" y2="8"/>
                           <line x1="560" y1="154" x2="470" y2="10"/>
                           <line x1="560" y1="154" x2="650" y2="10"/>
@@ -366,61 +476,61 @@
                           <line x1="560" y1="154" x2="86" y2="292"/>
                           <line x1="560" y1="154" x2="1034" y2="292"/>
                         </g>
-                        <circle cx="560" cy="154" r="168" fill="none" stroke="#4a3a28" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.55"/>
-                        <circle cx="560" cy="154" r="212" fill="none" stroke="#4a3a28" stroke-width="1" opacity="0.28"/>
+                        <circle cx="560" cy="154" r="168" fill="none" stroke="var(--ph-stroke)" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.55"/>
+                        <circle cx="560" cy="154" r="212" fill="none" stroke="var(--ph-stroke)" stroke-width="1" opacity="0.28"/>
 
                         <!-- clouds -->
-                        <g fill="#f3ebd9" stroke="#4a3a28" stroke-width="1.6" opacity="0.9">
+                        <g fill="var(--ph-cloud)" stroke="var(--ph-stroke)" stroke-width="1.6" opacity="0.9">
                           <path d="M92 186 c 4 -22 30 -32 48 -22 c 8 -20 40 -22 50 -2 c 18 -8 40 2 42 22 c 14 2 16 20 2 24 H 96 c -16 -2 -16 -18 -4 -22 Z"/>
                           <path d="M876 148 c 4 -20 28 -28 44 -18 c 8 -18 38 -20 46 -2 c 18 -6 36 4 38 20 c 12 2 14 18 2 22 H 880 c -14 -2 -14 -16 -4 -22 Z"/>
                           <path d="M760 262 c 2 -14 20 -20 32 -12 c 6 -12 28 -14 34 0 c 12 -4 26 4 26 16 c 8 2 8 12 0 14 H 764 c -10 -2 -8 -14 -4 -18 Z" opacity="0.8"/>
                         </g>
-                        <path d="M92 186 c 20 8 82 8 142 0 M876 148 c 18 8 72 8 130 0" fill="none" stroke="#4a3a28" stroke-width="1" opacity="0.35" stroke-dasharray="3 4"/>
+                        <path d="M92 186 c 20 8 82 8 142 0 M876 148 c 18 8 72 8 130 0" fill="none" stroke="var(--ph-stroke)" stroke-width="1" opacity="0.35" stroke-dasharray="3 4"/>
 
                         <!-- birds -->
-                        <g fill="none" stroke="#3a2e20" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                        <g fill="none" stroke="var(--ph-ink)" stroke-width="2" stroke-linecap="round" opacity="0.75">
                           <path d="M238 112 q 10 -12 20 0 q 10 -12 20 0"/>
                           <path d="M300 92 q 8 -10 16 0 q 8 -10 16 0"/>
                           <path d="M846 214 q 9 -11 18 0 q 9 -11 18 0"/>
                         </g>
 
                         <!-- rolling hills -->
-                        <path d="M0 352 C 150 300 290 318 420 344 C 560 372 700 320 840 334 C 960 346 1040 334 1120 312 L 1120 430 L 0 430 Z" fill="#dccaa8" stroke="#3e3122" stroke-width="2"/>
+                        <path d="M0 352 C 150 300 290 318 420 344 C 560 372 700 320 840 334 C 960 346 1040 334 1120 312 L 1120 430 L 0 430 Z" fill="var(--ph-hill-1)" stroke="var(--ph-stroke)" stroke-width="2"/>
                         <path d="M0 352 C 150 300 290 318 420 344 C 560 372 700 320 840 334 C 960 346 1040 334 1120 312 L 1120 430 L 0 430 Z" fill="url(#phHatch)" opacity="0.65"/>
-                        <path d="M0 388 C 180 348 330 372 500 392 C 690 414 860 366 1120 362 L 1120 430 L 0 430 Z" fill="#cbb58f" stroke="#3e3122" stroke-width="2"/>
+                        <path d="M0 388 C 180 348 330 372 500 392 C 690 414 860 366 1120 362 L 1120 430 L 0 430 Z" fill="var(--ph-hill-2)" stroke="var(--ph-stroke)" stroke-width="2"/>
                         <path d="M0 388 C 180 348 330 372 500 392 C 690 414 860 366 1120 362 L 1120 430 L 0 430 Z" fill="url(#phHatchDense)" opacity="0.55"/>
 
                         <!-- hot-air balloon -->
                         <g>
-                          <path d="M528 246 L 543 288 M592 246 L 577 288 M560 246 L 560 288" stroke="#2e2519" stroke-width="2" fill="none"/>
-                          <rect x="538" y="286" width="44" height="30" rx="3" fill="#cdb48a" stroke="#2e2519" stroke-width="2.4"/>
+                          <path d="M528 246 L 543 288 M592 246 L 577 288 M560 246 L 560 288" stroke="var(--ph-ink)" stroke-width="2" fill="none"/>
+                          <rect x="538" y="286" width="44" height="30" rx="3" fill="var(--ph-balloon-side)" stroke="var(--ph-ink)" stroke-width="2.4"/>
                           <rect x="538" y="286" width="44" height="30" rx="3" fill="url(#phHatchDense)" opacity="0.7"/>
-                          <path d="M536 292 h48 M536 310 h48" stroke="#2e2519" stroke-width="1.6" opacity="0.8"/>
-                          <path d="M560 46 C 503 46 466 96 466 148 C 466 194 508 222 528 246 L 592 246 C 612 222 654 194 654 148 C 654 96 617 46 560 46 Z" fill="#f0e5cf" stroke="#2b2217" stroke-width="3.2"/>
+                          <path d="M536 292 h48 M536 310 h48" stroke="var(--ph-ink)" stroke-width="1.6" opacity="0.8"/>
+                          <path d="M560 46 C 503 46 466 96 466 148 C 466 194 508 222 528 246 L 592 246 C 612 222 654 194 654 148 C 654 96 617 46 560 46 Z" fill="var(--ph-balloon-bg)" stroke="var(--ph-ink)" stroke-width="3.2"/>
                           <g clip-path="url(#phBalloonClip)">
-                            <rect x="466" y="46" width="30" height="210" fill="#c9ae7f"/>
+                            <rect x="466" y="46" width="30" height="210" fill="var(--ph-balloon-side)"/>
                             <rect x="466" y="46" width="30" height="210" fill="url(#phHatchDense)" opacity="0.75"/>
-                            <rect x="560" y="46" width="32" height="210" fill="#b8422f" opacity="0.72"/>
+                            <rect x="560" y="46" width="32" height="210" fill="var(--ph-balloon-accent)" opacity="0.72"/>
                             <rect x="560" y="46" width="32" height="210" fill="url(#phHatchDense)" opacity="0.5"/>
-                            <rect x="624" y="46" width="30" height="210" fill="#c9ae7f"/>
+                            <rect x="624" y="46" width="30" height="210" fill="var(--ph-balloon-side)"/>
                             <rect x="624" y="46" width="30" height="210" fill="url(#phHatchDense)" opacity="0.75"/>
-                            <path d="M486 46 C 520 110 516 190 528 246 M634 46 C 600 110 604 190 592 246 M532 46 C 545 110 545 190 546 246 M588 46 C 575 110 575 190 574 246" fill="none" stroke="#2b2217" stroke-width="2.2"/>
-                            <path d="M466 128 C 520 112 600 112 654 128 M466 172 C 520 186 600 186 654 172" fill="none" stroke="#2b2217" stroke-width="1.8" opacity="0.75"/>
+                            <path d="M486 46 C 520 110 516 190 528 246 M634 46 C 600 110 604 190 592 246 M532 46 C 545 110 545 190 546 246 M588 46 C 575 110 575 190 574 246" fill="none" stroke="var(--ph-ink)" stroke-width="2.2"/>
+                            <path d="M466 128 C 520 112 600 112 654 128 M466 172 C 520 186 600 186 654 172" fill="none" stroke="var(--ph-ink)" stroke-width="1.8" opacity="0.75"/>
                           </g>
-                          <circle cx="560" cy="40" r="7" fill="#b8422f" stroke="#2b2217" stroke-width="2"/>
+                          <circle cx="560" cy="40" r="7" fill="var(--ph-balloon-accent)" stroke="var(--ph-ink)" stroke-width="2"/>
                         </g>
 
                         <!-- ribbon banner -->
                         <g>
-                          <path d="M330 356 L 372 356 L 372 398 L 330 398 L 346 377 Z" fill="#e9dcc2" stroke="#2b2217" stroke-width="2.6"/>
-                          <path d="M790 356 L 748 356 L 748 398 L 790 398 L 774 377 Z" fill="#e9dcc2" stroke="#2b2217" stroke-width="2.6"/>
-                          <rect x="360" y="350" width="400" height="52" fill="#f6efdf" stroke="#2b2217" stroke-width="3"/>
-                          <rect x="367" y="357" width="386" height="38" fill="none" stroke="#2b2217" stroke-width="1" opacity="0.65"/>
-                          <text x="560" y="385" text-anchor="middle" font-family="'Old Standard TT', Georgia, serif" font-size="24" font-weight="700" letter-spacing="6" fill="#2b2217">A LIFE BEGINS</text>
+                          <path d="M330 356 L 372 356 L 372 398 L 330 398 L 346 377 Z" fill="var(--ph-ribbon-flank)" stroke="var(--ph-ink)" stroke-width="2.6"/>
+                          <path d="M790 356 L 748 356 L 748 398 L 790 398 L 774 377 Z" fill="var(--ph-ribbon-flank)" stroke="var(--ph-ink)" stroke-width="2.6"/>
+                          <rect x="360" y="350" width="400" height="52" fill="var(--ph-ribbon-bg)" stroke="var(--ph-ink)" stroke-width="3"/>
+                          <rect x="367" y="357" width="386" height="38" fill="none" stroke="var(--ph-ink)" stroke-width="1" opacity="0.65"/>
+                          <text x="560" y="385" text-anchor="middle" font-family="'Old Standard TT', Georgia, serif" font-size="24" font-weight="700" letter-spacing="6" fill="var(--ph-ink)">A LIFE BEGINS</text>
                         </g>
 
                         <!-- stars -->
-                        <g fill="#3a2e20" opacity="0.8">
+                        <g fill="var(--ph-stroke)" opacity="0.8">
                           <path d="M170 66 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/>
                           <path d="M950 82 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
                           <path d="M258 236 l 3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
@@ -429,8 +539,8 @@
                         </g>
 
                         <!-- frame -->
-                        <rect x="10" y="10" width="1100" height="410" fill="none" stroke="#2b2217" stroke-width="3"/>
-                        <rect x="18" y="18" width="1084" height="394" fill="none" stroke="#2b2217" stroke-width="1"/>
+                        <rect x="10" y="10" width="1100" height="410" fill="none" stroke="var(--ph-ink)" stroke-width="3"/>
+                        <rect x="18" y="18" width="1084" height="394" fill="none" stroke="var(--ph-ink)" stroke-width="1"/>
                         <rect x="0" y="0" width="1120" height="430" fill="url(#phLines)" opacity="0.35"/>
                       </svg>
                     </div>
@@ -470,6 +580,10 @@
                     <p class="card-title" contenteditable="true" spellcheck="false" role="textbox" aria-label="Song title (editable)" data-field="song-title" data-max="48" data-placeholder="The year’s top song…">Silly Love Songs</p>
                     <p class="card-note" contenteditable="true" spellcheck="false" role="textbox" aria-label="Song note (editable)" data-field="song-note" data-max="72" data-placeholder="Artist or chart note…">Wings · No. 1 on Billboard’s year-end Hot 100</p>
                   </article>
+                </div>
+                <div class="sports-strip">
+                  <h3 class="sports-kicker">On the Field</h3>
+                  <p class="sports-text" contenteditable="true" spellcheck="false" role="textbox" aria-label="Sports highlight (editable)" data-field="sports" data-max="150" data-placeholder="Add a sports highlight from your birth year…">Montreal hosts the Summer Olympics; 14-year-old Nadia Comăneci scores the first perfect 10 in gymnastics.</p>
                 </div>
               </section>
 
@@ -514,8 +628,44 @@
             <p>For a keepsake, print at 100% on US Letter or A4 — 200–300 gsm matte or cotton paper looks lovely. Switch on “Background graphics” in the print dialog so the warm newsprint tone and photo filters come through.</p>
           </details>
         </div>
+        <section class="year-index" aria-labelledby="year-index-title">
+          <h2 class="year-index-title" id="year-index-title">Browse Year Editions</h2>
+          <p class="year-index-sub">Free vintage front-page articles for each verified year — then customize any of them with your own name, photo and message.</p>
+          <div class="year-index-grid" id="year-index-grid">
+            <!-- YEAR-INDEX:START -->
+            <a class="year-link" href="years/1960/"><span>1960</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1963/"><span>1963</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1965/"><span>1965</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1966/"><span>1966</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1970/"><span>1970</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1975/"><span>1975</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1976/"><span>1976</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1980/"><span>1980</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1981/"><span>1981</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1982/"><span>1982</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1983/"><span>1983</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1984/"><span>1984</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1985/"><span>1985</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1986/"><span>1986</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1987/"><span>1987</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1988/"><span>1988</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1989/"><span>1989</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1990/"><span>1990</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1991/"><span>1991</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1992/"><span>1992</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1994/"><span>1994</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1995/"><span>1995</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1996/"><span>1996</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1998/"><span>1998</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/1999/"><span>1999</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/2000/"><span>2000</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/2001/"><span>2001</span><small>Year Edition</small></a>
+            <a class="year-link" href="years/2005/"><span>2005</span><small>Year Edition</small></a>
+            <!-- YEAR-INDEX:END -->
+          </div>
+        </section>
         <div class="footer-bottom">
-          <span>© 2026 BornPaper · MVP prototype — everything runs on this device.</span>
+          <span>© 2026 BornPaper · v2 — everything runs on this device.</span>
           <span>Zero servers · Zero uploads · Zero accounts</span>
         </div>
       </div>
@@ -548,9 +698,9 @@
           <span class="price-badge price-badge-gold">★ Recommended · Best value</span>
           <span class="price-name">Gift Bundle</span>
           <span class="price-amount">$14.99</span>
-          <span class="price-unit">one-time · all 4 templates</span>
+          <span class="price-unit">one-time · all 8 themes</span>
           <span class="price-feats">
-            <span>✓ All 4 front-page templates</span>
+            <span>✓ All 8 themes &amp; 4 occasions</span>
             <span>✓ Unlimited edits &amp; reprints</span>
             <span>✓ Clean PDFs for every edition</span>
           </span>

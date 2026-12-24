@@ -7,18 +7,65 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     Verified fact packs — 6 milestone birth years.
+     Verified fact packs — 28 milestone birth years (1960–2005).
      Sources (checked Dec 2026):
        • Gasoline: U.S. Energy Information Administration, Annual Energy Review
-         Table 5.24 — retail motor gasoline, regular, nominal $/gallon.
-       • Stamp: USPS Historian, "Rates for Domestic Letters Since 1863".
-       • Minimum wage: U.S. Department of Labor, FLSA minimum wage history.
-       • Movies: Academy Award Best Picture winners (AMPAS).
+         Table 5.24 — retail motor gasoline, nominal $/gallon. Regular (leaded)
+         through 1989; unleaded regular from 1990 onward.
+       • Stamp: USPS Historian, "Rates for Domestic Letters Since 1863" —
+         first-class 1 oz rate in effect at year's end.
+       • Minimum wage: U.S. Department of Labor (FLSA history) and U.S. Census
+         Bureau, Statistical Abstract — federal rate in effect at year's end.
+       • Movies: Academy Award Best Picture winners (AMPAS) — film release year
+         (awarded the following spring).
        • Songs: Billboard Year-End Hot 100 No. 1 singles.
-       • Events: NASA, HISTORY, Wikipedia year pages (dates in January–December).
+       • Events: Wikipedia year pages (January–December dates), cross-checked
+         against NASA, HISTORY and Britannica where noted in README.md.
      Every card can be edited on the page; other years start blank and editable.
      ------------------------------------------------------------------------ */
   const FACT_PACKS = {
+    1960: {
+      'h1-date': 'Feb 1',
+      'h1-text': 'Four Black college students begin a sit-in at a segregated Woolworth’s lunch counter in Greensboro, North Carolina.',
+      'h2-date': 'Aug 25',
+      'h2-text': 'The 1960 Summer Olympics open in Rome, welcoming athletes from 83 nations.',
+      'movie-title': 'The Apartment',
+      'movie-note': 'Best Picture of 1960 — directed by Billy Wilder',
+      'song-title': 'Theme from A Summer Place',
+      'song-note': 'Percy Faith · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '31¢',
+      'num-stamp': '4¢',
+      'num-wage': '$1.00',
+      'sports': 'The Summer Olympics open in Rome; Cassius Clay wins light-heavyweight boxing gold.'
+    },
+    1963: {
+      'h1-date': 'Aug 28',
+      'h1-text': 'Martin Luther King Jr. delivers his “I Have a Dream” speech at the Lincoln Memorial in Washington.',
+      'h2-date': 'Nov 22',
+      'h2-text': 'President John F. Kennedy is assassinated while riding in a motorcade in Dallas, Texas.',
+      'movie-title': 'Tom Jones',
+      'movie-note': 'Best Picture of 1963 — directed by Tony Richardson',
+      'song-title': 'Surfin’ U.S.A.',
+      'song-note': 'The Beach Boys · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '30¢',
+      'num-stamp': '5¢',
+      'num-wage': '$1.25',
+      'sports': 'The Los Angeles Dodgers sweep the Yankees in the World Series; Chuck McKinley wins Wimbledon.'
+    },
+    1965: {
+      'h1-date': 'Jul 14',
+      'h1-text': 'NASA’s Mariner 4 flies past Mars, returning the first close-up images ever taken of another planet.',
+      'h2-date': 'Aug 6',
+      'h2-text': 'President Lyndon B. Johnson signs the Voting Rights Act into law.',
+      'movie-title': 'The Sound of Music',
+      'movie-note': 'Best Picture of 1965 — directed by Robert Wise',
+      'song-title': 'Wooly Bully',
+      'song-note': 'Sam the Sham and the Pharaohs · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '31¢',
+      'num-stamp': '5¢',
+      'num-wage': '$1.25',
+      'sports': 'Jim Clark wins the Indianapolis 500 and later the Formula One world championship.'
+    },
     1966: {
       'h1-date': 'Jul 1',
       'h1-text': 'Medicare begins in the United States as the new health program takes effect.',
@@ -30,7 +77,36 @@
       'song-note': 'The Mamas & the Papas · No. 1 on Billboard’s year-end Hot 100',
       'num-gas': '32¢',
       'num-stamp': '5¢',
-      'num-wage': '$1.25'
+      'num-wage': '$1.25',
+      'sports': 'England beats West Germany 4–2 at Wembley to win its first FIFA World Cup.'
+    },
+    1970: {
+      'h1-date': 'Apr 13',
+      'h1-text': 'An oxygen tank explodes aboard Apollo 13, forcing the crew to abort its Moon mission and return to Earth.',
+      'h2-date': 'May 4',
+      'h2-text': 'Ohio National Guardsmen open fire on a Vietnam War protest at Kent State University, killing four students.',
+      'movie-title': 'Patton',
+      'movie-note': 'Best Picture of 1970 — directed by Franklin J. Schaffner',
+      'song-title': 'Bridge Over Troubled Water',
+      'song-note': 'Simon & Garfunkel · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '36¢',
+      'num-stamp': '6¢',
+      'num-wage': '$1.60',
+      'sports': 'Brazil beats Italy 4–1 in Mexico City to win its third FIFA World Cup.'
+    },
+    1975: {
+      'h1-date': 'Apr 30',
+      'h1-text': 'Saigon falls to North Vietnamese forces, ending the Vietnam War.',
+      'h2-date': 'Jul 17',
+      'h2-text': 'An American Apollo spacecraft and a Soviet Soyuz spacecraft dock in orbit in the first such link-up.',
+      'movie-title': 'One Flew Over the Cuckoo’s Nest',
+      'movie-note': 'Best Picture of 1975 — directed by Miloš Forman',
+      'song-title': 'Love Will Keep Us Together',
+      'song-note': 'Captain & Tennille · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '57¢',
+      'num-stamp': '13¢',
+      'num-wage': '$2.10',
+      'sports': 'The Cincinnati Reds win the World Series in seven games; Arthur Ashe becomes the first Black man to win Wimbledon.'
     },
     1976: {
       'h1-date': 'Jul 4',
@@ -43,7 +119,92 @@
       'song-note': 'Wings · No. 1 on Billboard’s year-end Hot 100',
       'num-gas': '59¢',
       'num-stamp': '13¢',
-      'num-wage': '$2.30'
+      'num-wage': '$2.30',
+      'sports': 'Montreal hosts the Summer Olympics; 14-year-old Nadia Comăneci scores the first perfect 10 in gymnastics.'
+    },
+    1980: {
+      'h1-date': 'May 18',
+      'h1-text': 'Mount St. Helens erupts in Washington State, killing 57 people and causing billions of dollars in damage.',
+      'h2-date': 'Dec 8',
+      'h2-text': 'John Lennon is shot and killed outside his New York City apartment building, The Dakota.',
+      'movie-title': 'Ordinary People',
+      'movie-note': 'Best Picture of 1980 — directed by Robert Redford',
+      'song-title': 'Call Me',
+      'song-note': 'Blondie · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.19',
+      'num-stamp': '15¢',
+      'num-wage': '$3.10',
+      'sports': 'The U.S. hockey team stuns the Soviet Union 4–3 in the “Miracle on Ice” at the Lake Placid Winter Olympics.'
+    },
+    1981: {
+      'h1-date': 'Jan 20',
+      'h1-text': 'Iran releases the 52 Americans held for 444 days, ending the hostage crisis.',
+      'h2-date': 'Apr 12',
+      'h2-text': 'Space Shuttle Columbia launches on STS-1, the first flight of NASA’s shuttle program.',
+      'movie-title': 'Chariots of Fire',
+      'movie-note': 'Best Picture of 1981 — directed by Hugh Hudson',
+      'song-title': 'Bette Davis Eyes',
+      'song-note': 'Kim Carnes · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.31',
+      'num-stamp': '20¢',
+      'num-wage': '$3.35',
+      'sports': 'John McEnroe wins his first Wimbledon title; the Los Angeles Dodgers win the World Series.'
+    },
+    1982: {
+      'h1-date': 'Apr 2',
+      'h1-text': 'Argentine forces invade the Falkland Islands, beginning the Falklands War with the United Kingdom.',
+      'h2-date': 'Jun 11',
+      'h2-text': 'E.T. the Extra-Terrestrial is released in U.S. theaters, directed by Steven Spielberg.',
+      'movie-title': 'Gandhi',
+      'movie-note': 'Best Picture of 1982 — directed by Richard Attenborough',
+      'song-title': 'Physical',
+      'song-note': 'Olivia Newton-John · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.22',
+      'num-stamp': '20¢',
+      'num-wage': '$3.35',
+      'sports': 'Italy beats West Germany 3–1 to win the FIFA World Cup; the San Francisco 49ers win Super Bowl XVI.'
+    },
+    1983: {
+      'h1-date': 'Jun 18',
+      'h1-text': 'Sally Ride becomes the first American woman in space aboard Space Shuttle Challenger.',
+      'h2-date': 'Sep 1',
+      'h2-text': 'Korean Air Lines Flight 007 is shot down by a Soviet fighter, killing all 269 people aboard.',
+      'movie-title': 'Terms of Endearment',
+      'movie-note': 'Best Picture of 1983 — directed by James L. Brooks',
+      'song-title': 'Every Breath You Take',
+      'song-note': 'The Police · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.16',
+      'num-stamp': '20¢',
+      'num-wage': '$3.35',
+      'sports': 'Australia II wins the America’s Cup, ending the New York Yacht Club’s 132-year hold on the trophy.'
+    },
+    1984: {
+      'h1-date': 'Jan 24',
+      'h1-text': 'Steve Jobs unveils the Macintosh personal computer to an audience in California.',
+      'h2-date': 'Jul 28',
+      'h2-text': 'The 1984 Summer Olympics open in Los Angeles, California.',
+      'movie-title': 'Amadeus',
+      'movie-note': 'Best Picture of 1984 — directed by Miloš Forman',
+      'song-title': 'When Doves Cry',
+      'song-note': 'Prince · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.13',
+      'num-stamp': '20¢',
+      'num-wage': '$3.35',
+      'sports': 'The Summer Olympics open in Los Angeles; Carl Lewis wins four gold medals in track and field.'
+    },
+    1985: {
+      'h1-date': 'Jul 13',
+      'h1-text': 'Live Aid concerts in London and Philadelphia raise millions for famine relief in Ethiopia.',
+      'h2-date': 'Sep 1',
+      'h2-text': 'The wreck of the RMS Titanic is located by a joint American-French expedition in the North Atlantic.',
+      'movie-title': 'Out of Africa',
+      'movie-note': 'Best Picture of 1985 — directed by Sydney Pollack',
+      'song-title': 'Careless Whisper',
+      'song-note': 'George Michael · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.12',
+      'num-stamp': '22¢',
+      'num-wage': '$3.35',
+      'sports': 'Boris Becker, 17, wins Wimbledon; the Kansas City Royals win the World Series in seven games.'
     },
     1986: {
       'h1-date': 'Jan 28',
@@ -56,7 +217,50 @@
       'song-note': 'Dionne & Friends · No. 1 on Billboard’s year-end Hot 100',
       'num-gas': '86¢',
       'num-stamp': '22¢',
-      'num-wage': '$3.35'
+      'num-wage': '$3.35',
+      'sports': 'Argentina, led by Diego Maradona, beats West Germany 3–2 to win the FIFA World Cup in Mexico.'
+    },
+    1987: {
+      'h1-date': 'Jun 12',
+      'h1-text': 'In Berlin, President Reagan challenges Soviet leader Mikhail Gorbachev to “tear down this wall.”',
+      'h2-date': 'Oct 19',
+      'h2-text': '“Black Monday”: stock markets around the world plunge sharply, led by Wall Street.',
+      'movie-title': 'The Last Emperor',
+      'movie-note': 'Best Picture of 1987 — directed by Bernardo Bertolucci',
+      'song-title': 'Walk Like an Egyptian',
+      'song-note': 'The Bangles · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '90¢',
+      'num-stamp': '22¢',
+      'num-wage': '$3.35',
+      'sports': 'New Zealand wins the inaugural Rugby World Cup; the Minnesota Twins win the World Series in seven games.'
+    },
+    1988: {
+      'h1-date': 'Nov 8',
+      'h1-text': 'George H. W. Bush is elected the 41st President of the United States.',
+      'h2-date': 'Dec 21',
+      'h2-text': 'Pan Am Flight 103 is blown up over Lockerbie, Scotland, killing 270 people.',
+      'movie-title': 'Rain Man',
+      'movie-note': 'Best Picture of 1988 — directed by Barry Levinson',
+      'song-title': 'Faith',
+      'song-note': 'George Michael · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '90¢',
+      'num-stamp': '25¢',
+      'num-wage': '$3.35',
+      'sports': 'Steffi Graf completes the Golden Slam at the Seoul Olympics; the Dodgers win the World Series.'
+    },
+    1989: {
+      'h1-date': 'Mar 24',
+      'h1-text': 'The Exxon Valdez runs aground in Alaska’s Prince William Sound, spilling millions of gallons of oil.',
+      'h2-date': 'Nov 9',
+      'h2-text': 'The Berlin Wall falls as East Germany opens its borders to the West.',
+      'movie-title': 'Driving Miss Daisy',
+      'movie-note': 'Best Picture of 1989 — directed by Bruce Beresford',
+      'song-title': 'Look Away',
+      'song-note': 'Chicago · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.00',
+      'num-stamp': '25¢',
+      'num-wage': '$3.35',
+      'sports': 'The Oakland Athletics win the “Earthquake Series”; the Calgary Flames win their first Stanley Cup.'
     },
     1990: {
       'h1-date': 'Apr 24',
@@ -69,7 +273,64 @@
       'song-note': 'Wilson Phillips · No. 1 on Billboard’s year-end Hot 100',
       'num-gas': '$1.16',
       'num-stamp': '25¢',
-      'num-wage': '$3.80'
+      'num-wage': '$3.80',
+      'sports': 'West Germany beats Argentina 1–0 in Rome to win its third FIFA World Cup.'
+    },
+    1991: {
+      'h1-date': 'Jan 16',
+      'h1-text': 'Operation Desert Storm begins with air strikes against Iraq, launching the Gulf War.',
+      'h2-date': 'Dec 26',
+      'h2-text': 'The Supreme Soviet formally dissolves the Soviet Union, ending the Cold War.',
+      'movie-title': 'The Silence of the Lambs',
+      'movie-note': 'Best Picture of 1991 — directed by Jonathan Demme',
+      'song-title': '(Everything I Do) I Do It for You',
+      'song-note': 'Bryan Adams · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.14',
+      'num-stamp': '29¢',
+      'num-wage': '$4.25',
+      'sports': 'The Chicago Bulls win their first NBA championship as Michael Jordan takes Finals MVP.'
+    },
+    1992: {
+      'h1-date': 'Apr 29',
+      'h1-text': 'Riots erupt in Los Angeles after four police officers are acquitted in the Rodney King beating trial.',
+      'h2-date': 'Nov 3',
+      'h2-text': 'Bill Clinton is elected the 42nd President of the United States, defeating George H. W. Bush.',
+      'movie-title': 'Unforgiven',
+      'movie-note': 'Best Picture of 1992 — directed by Clint Eastwood',
+      'song-title': 'End of the Road',
+      'song-note': 'Boyz II Men · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.13',
+      'num-stamp': '29¢',
+      'num-wage': '$4.25',
+      'sports': 'The U.S. “Dream Team” wins basketball gold at the Barcelona Summer Olympics.'
+    },
+    1994: {
+      'h1-date': 'Apr 27',
+      'h1-text': 'South Africa holds its first fully multiracial elections; Nelson Mandela wins the presidency.',
+      'h2-date': 'May 6',
+      'h2-text': 'The Channel Tunnel officially opens between England and France.',
+      'movie-title': 'Forrest Gump',
+      'movie-note': 'Best Picture of 1994 — directed by Robert Zemeckis',
+      'song-title': 'The Sign',
+      'song-note': 'Ace of Base · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.11',
+      'num-stamp': '29¢',
+      'num-wage': '$4.25',
+      'sports': 'Brazil beats Italy on penalties to win the FIFA World Cup; a players’ strike cancels the World Series.'
+    },
+    1995: {
+      'h1-date': 'Apr 19',
+      'h1-text': 'The Oklahoma City bombing kills 168 people at the Alfred P. Murrah Federal Building.',
+      'h2-date': 'Aug 24',
+      'h2-text': 'Microsoft releases Windows 95 to the public.',
+      'movie-title': 'Braveheart',
+      'movie-note': 'Best Picture of 1995 — directed by Mel Gibson',
+      'song-title': 'Gangsta’s Paradise',
+      'song-note': 'Coolio feat. L.V. · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.15',
+      'num-stamp': '32¢',
+      'num-wage': '$4.25',
+      'sports': 'South Africa wins the Rugby World Cup on home soil, beating New Zealand in the final.'
     },
     1996: {
       'h1-date': 'Jul 5',
@@ -82,7 +343,36 @@
       'song-note': 'Los del Río · No. 1 on Billboard’s year-end Hot 100',
       'num-gas': '$1.23',
       'num-stamp': '32¢',
-      'num-wage': '$4.75'
+      'num-wage': '$4.75',
+      'sports': 'The Summer Olympics open in Atlanta; Muhammad Ali lights the Olympic cauldron.'
+    },
+    1998: {
+      'h1-date': 'Sep 4',
+      'h1-text': 'Google is founded in Menlo Park, California, by Stanford graduate students Larry Page and Sergey Brin.',
+      'h2-date': 'Dec 19',
+      'h2-text': 'The U.S. House of Representatives impeaches President Bill Clinton.',
+      'movie-title': 'Shakespeare in Love',
+      'movie-note': 'Best Picture of 1998 — directed by John Madden',
+      'song-title': 'Too Close',
+      'song-note': 'Next · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.06',
+      'num-stamp': '32¢',
+      'num-wage': '$5.15',
+      'sports': 'France beats Brazil 3–0 to win the FIFA World Cup on home soil.'
+    },
+    1999: {
+      'h1-date': 'Mar 24',
+      'h1-text': 'NATO launches air strikes against Yugoslavia, its first attack on a sovereign state.',
+      'h2-date': 'Apr 20',
+      'h2-text': 'Two students open fire at Columbine High School in Colorado, killing 13 people before taking their own lives.',
+      'movie-title': 'American Beauty',
+      'movie-note': 'Best Picture of 1999 — directed by Sam Mendes',
+      'song-title': 'Believe',
+      'song-note': 'Cher · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.17',
+      'num-stamp': '33¢',
+      'num-wage': '$5.15',
+      'sports': 'The U.S. women’s national team wins the FIFA Women’s World Cup, beating China on penalties.'
     },
     2000: {
       'h1-date': 'Sep 15',
@@ -95,14 +385,43 @@
       'song-note': 'Faith Hill · No. 1 on Billboard’s year-end Hot 100',
       'num-gas': '$1.51',
       'num-stamp': '33¢',
-      'num-wage': '$5.15'
+      'num-wage': '$5.15',
+      'sports': 'Sydney hosts the Summer Olympics; Cathy Freeman lights the cauldron and wins 400m gold.'
+    },
+    2001: {
+      'h1-date': 'Jan 15',
+      'h1-text': 'Wikipedia is launched, beginning as a free online encyclopedia that anyone can edit.',
+      'h2-date': 'Sep 11',
+      'h2-text': 'Terrorists hijack four airliners and attack the World Trade Center and the Pentagon, killing nearly 3,000 people.',
+      'movie-title': 'A Beautiful Mind',
+      'movie-note': 'Best Picture of 2001 — directed by Ron Howard',
+      'song-title': 'Hanging by a Moment',
+      'song-note': 'Lifehouse · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$1.46',
+      'num-stamp': '34¢',
+      'num-wage': '$5.15',
+      'sports': 'The Arizona Diamondbacks beat the New York Yankees in seven games to win the World Series.'
+    },
+    2005: {
+      'h1-date': 'Jul 7',
+      'h1-text': 'Four coordinated suicide bombings hit London’s transport network, killing 52 people and injuring over 700.',
+      'h2-date': 'Aug 29',
+      'h2-text': 'Hurricane Katrina makes landfall on the U.S. Gulf Coast, flooding New Orleans and killing over a thousand people.',
+      'movie-title': 'Crash',
+      'movie-note': 'Best Picture of 2005 — directed by Paul Haggis',
+      'song-title': 'We Belong Together',
+      'song-note': 'Mariah Carey · No. 1 on Billboard’s year-end Hot 100',
+      'num-gas': '$2.30',
+      'num-stamp': '37¢',
+      'num-wage': '$5.15',
+      'sports': 'The Chicago White Sox sweep the Houston Astros to win their first World Series since 1917.'
     }
   };
 
   const FACT_FIELDS = [
     'h1-date', 'h1-text', 'h2-date', 'h2-text',
     'movie-title', 'movie-note', 'song-title', 'song-note',
-    'num-gas', 'num-stamp', 'num-wage'
+    'num-gas', 'num-stamp', 'num-wage', 'sports'
   ];
 
   const COPY_FIELDS = ['subtitle', 'message', 'caption'];
@@ -111,63 +430,116 @@
      Front-page headline templates
      ------------------------------------------------------------------------ */
   const TEMPLATES = {
-    day: {
-      label: 'The Day You Were Born',
-      kicker: 'A Keepsake Birthday Edition',
-      headline: function () { return 'The Day You Were Born'; },
-      subtitle: function (c) { return 'A commemorative issue celebrating the life and times of ' + c.name + '.'; },
-      message: function (c) {
-        if (c.valid) {
-          return 'On ' + c.weekday + ', ' + c.monthName + ' ' + c.day + ', ' + c.year +
-            ', the world got a little brighter. Here’s to ' + c.name +
-            ' — to the memories already made and all the chapters still to come.';
-        }
-        return 'Here’s to ' + c.name + ' — to the memories already made and all the chapters still to come.';
-      }
-    },
     birthday: {
       label: 'Birthday Edition',
-      kicker: 'Special Birthday Edition',
+      kicker: 'A Keepsake Birthday Edition',
+      datelineMid: 'SPECIAL EDITION',
       headline: function (c) {
         return (c.age !== null && c.age > 0 ? 'Happy ' + ordinal(c.age) + ' Birthday, ' : 'Happy Birthday, ') + c.name + '!';
       },
       subtitle: function (c) {
         return c.age ? 'A keepsake front page honoring ' + c.name + ' on their ' + ordinal(c.age) + ' birthday.' : 'A keepsake front page honoring ' + c.name + '.';
       },
+      occasion: function (c) {
+        return (c.age !== null && c.age > 0) ? ordinal(c.age) + ' Birthday' : 'Birthday';
+      },
+      dateline: function (c) {
+        return 'CELEBRATING: ' + (c.age !== null && c.age > 0 ? (ordinal(c.age) + ' BIRTHDAY') : 'BIRTHDAY');
+      },
       message: function (c) {
         var lead = (c.age !== null && c.age > 0 ? 'Happy ' + ordinal(c.age) + ' Birthday, ' : 'Happy Birthday, ') + c.name + '!';
         return lead + ' Here’s to a year full of good health, good company, and moments worth keeping.';
       }
     },
+    anniversary: {
+      label: 'Anniversary Edition',
+      kicker: 'A Keepsake Anniversary Edition',
+      datelineMid: 'ANNIVERSARY EDITION',
+      headline: function (c) {
+        return (c.age !== null && c.age > 0 ? 'Happy ' + ordinal(c.age) + ' Anniversary, ' : 'Happy Anniversary, ') + c.name + '!';
+      },
+      subtitle: function (c) {
+        return c.age
+          ? 'A special anniversary edition celebrating ' + c.name + ' — ' + c.age + ' years of love, laughter, and togetherness.'
+          : 'A special anniversary edition celebrating ' + c.name + ' and a love story worth keeping.';
+      },
+      occasion: function (c) {
+        return (c.age !== null && c.age > 0) ? ordinal(c.age) + ' Anniversary' : 'Anniversary';
+      },
+      dateline: function (c) {
+        return 'CELEBRATING: ' + (c.age !== null && c.age > 0 ? (ordinal(c.age) + ' ANNIVERSARY') : 'ANNIVERSARY');
+      },
+      message: function (c) {
+        if (c.valid) {
+          return (c.age > 0 ? c.age + ' years ago, on ' : 'On ') + c.weekday + ', ' + c.monthName + ' ' + c.day + ', ' + c.year +
+            ', a beautiful story began. Here’s to ' + c.name + ' and every chapter still to come.';
+        }
+        return 'Here’s to ' + c.name + ' and every chapter still to come.';
+      }
+    },
     retirement: {
-      label: 'Retirement Chronicle',
-      kicker: 'Retirement Edition',
+      label: 'Retirement Edition',
+      kicker: 'Retirement Keepsake Edition',
+      datelineMid: 'RETIREMENT EDITION',
       headline: function (c) { return 'A Life Well Lived: ' + c.name; },
       subtitle: function (c) {
         return 'Honoring ' + c.name + (c.age ? ' on ' + c.age + ' years' : ' on a lifetime') + ' of work, wisdom, and well-earned rest.';
       },
+      occasion: function () { return 'Retirement Tribute'; },
+      dateline: function () { return 'A LIFETIME OF WORK'; },
       message: function (c) {
         return 'After years of early mornings and hard-won victories, ' + c.name +
           ' has earned every slow sunrise ahead. Here’s to the next adventure.';
       }
     },
-    anniversary: {
-      label: 'Anniversary Post',
-      kicker: 'Anniversary Edition',
-      headline: function (c) {
-        return c.age ? 'Celebrating ' + c.name + ': ' + c.age + ' Years of Joy' : 'Celebrating ' + c.name;
-      },
+    baby: {
+      label: 'Welcome Baby Gazette',
+      kicker: 'Welcome Baby Gazette',
+      datelineMid: 'WELCOME EDITION',
+      headline: function (c) { return 'Welcome to the World, ' + c.name + '!'; },
       subtitle: function (c) {
-        return c.age ? 'A tribute to ' + c.name + ' — ' + c.age + ' years of life, laughter, and light.' : 'A tribute to ' + c.name + ' — a life of laughter and light.';
+        return c.valid
+          ? 'A keepsake birth announcement welcoming ' + c.name + ', born ' + c.weekday + ', ' + c.monthName + ' ' + c.day + ', ' + c.year + '.'
+          : 'A keepsake birth announcement welcoming ' + c.name + ' to the world.';
       },
+      occasion: function () { return 'New Arrival'; },
+      dateline: function () { return 'WELCOME TO THE WORLD'; },
       message: function (c) {
         if (c.valid) {
-          return c.age + ' years ago, on ' + c.weekday + ', ' + c.monthName + ' ' + c.day +
-            ', a remarkable story began. Here’s to ' + c.name + ' and every chapter still to come.';
+          return 'On ' + c.weekday + ', ' + c.monthName + ' ' + c.day + ', ' + c.year +
+            ', the world met ' + c.name + ' — and everything got a little brighter. Welcome, little one.';
         }
-        return 'Here’s to ' + c.name + ' and every chapter still to come.';
+        return 'Welcome to the world, ' + c.name + '.';
       }
     }
+  };
+
+  /* ------------------------------------------------------------------------
+     Newspaper theme presets (8) — CSS variables + light paper texture.
+     ------------------------------------------------------------------------ */
+  const THEMES = {
+    classic:  { label: 'Classic Cream' },
+    aged:     { label: 'Aged Vintage' },
+    modern:   { label: 'Modern Times' },
+    midnight: { label: 'Midnight Special' },
+    rose:     { label: 'Rose Anniversary' },
+    emerald:  { label: 'Emerald Chronicle' },
+    royal:    { label: 'Royal Gazette' },
+    amber:    { label: 'Retro Amber' }
+  };
+
+  /* ------------------------------------------------------------------------
+     One-click edition presets — a complete front page with verified facts.
+     Also reachable from URL deep links: ?year=1986 or ?occasion=retirement
+     ------------------------------------------------------------------------ */
+  const PRESETS = {
+    birthday:    { name: 'Sarah Mitchell', birthDate: '1976-06-14', template: 'birthday',    theme: 'classic' },
+    '1976':      { name: 'Sarah Mitchell', birthDate: '1976-06-14', template: 'birthday',    theme: 'classic' },
+    '1986':      { name: 'Sarah Mitchell', birthDate: '1986-05-20', template: 'birthday',    theme: 'aged' },
+    '1996':      { name: 'Sarah Mitchell', birthDate: '1996-06-14', template: 'birthday',    theme: 'midnight' },
+    anniversary: { name: 'Emma & Daniel',  birthDate: '1976-06-14', template: 'anniversary', theme: 'rose' },
+    retirement:  { name: 'Robert Hayes',   birthDate: '1960-06-14', template: 'retirement',  theme: 'royal' },
+    baby:        { name: 'Lily Rose',      birthDate: '2026-07-04', template: 'baby',        theme: 'emerald' }
   };
 
   /* ------------------------------------------------------------------------
@@ -241,7 +613,8 @@
   var state = {
     name: '',
     birthDate: '',
-    template: 'day',
+    template: 'birthday',
+    theme: 'classic',
     pageSize: 'letter',
     filter: 'original',
     photoDataUrl: null,
@@ -327,6 +700,7 @@
       name: state.name,
       birthDate: state.birthDate,
       template: state.template,
+      theme: state.theme,
       pageSize: state.pageSize,
       filter: state.filter,
       subtitle: state.subtitle,
@@ -380,6 +754,7 @@
     if (typeof d.name === 'string') state.name = d.name.slice(0, 36);
     if (typeof d.birthDate === 'string' && parseISODate(d.birthDate)) state.birthDate = d.birthDate;
     if (typeof d.template === 'string' && TEMPLATES[d.template]) state.template = d.template;
+    if (typeof d.theme === 'string' && THEMES[d.theme]) state.theme = d.theme;
     if (d.pageSize === 'a4' || d.pageSize === 'letter') state.pageSize = d.pageSize;
     if (d.filter === 'original' || d.filter === 'sepia' || d.filter === 'bw') state.filter = d.filter;
     ['subtitle', 'message', 'signature', 'caption'].forEach(function (k) {
@@ -402,19 +777,31 @@
     $('#subtitle').value = state.subtitle;
     $('#message').value = state.message;
     $('#signature').value = state.signature;
-    $('#template').value = state.template;
+    syncTemplateRadios();
     $$('input[name="filter"]').forEach(function (r) { r.checked = r.value === state.filter; });
     $$('input[name="pagesize"]').forEach(function (r) { r.checked = r.value === state.pageSize; });
+    $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === state.theme; });
     return overrides;
+  }
+
+  function templateValue() {
+    var checked = $('input[name="template"]:checked');
+    return checked && TEMPLATES[checked.value] ? checked.value : 'birthday';
+  }
+
+  function syncTemplateRadios() {
+    $$('input[name="template"]').forEach(function (r) { r.checked = r.value === state.template; });
   }
 
   function readSampleDefaults() {
     var filterChecked = $('input[name="filter"]:checked');
     var sizeChecked = $('input[name="pagesize"]:checked');
+    var themeChecked = $('input[name="theme"]:checked');
     return {
       name: $('#name').value,
       birthDate: $('#birthdate').value,
-      template: $('#template').value,
+      template: templateValue(),
+      theme: themeChecked ? themeChecked.value : 'classic',
       filter: filterChecked ? filterChecked.value : 'original',
       pageSize: sizeChecked ? sizeChecked.value : 'letter'
     };
@@ -424,10 +811,11 @@
     clearTimeout(draftTimer);
     draftDirty = false;
     try { localStorage.removeItem(DRAFT_KEY); } catch (err) { /* ignore */ }
-    var d = sampleDefaults || { name: 'Sarah Mitchell', birthDate: '1976-06-14', template: 'day', filter: 'original', pageSize: 'letter' };
+    var d = sampleDefaults || { name: 'Sarah Mitchell', birthDate: '1976-06-14', template: 'birthday', theme: 'classic', filter: 'original', pageSize: 'letter' };
     state.name = d.name;
     state.birthDate = d.birthDate;
     state.template = d.template;
+    state.theme = d.theme;
     state.filter = d.filter;
     state.pageSize = d.pageSize;
     state.subtitle = '';
@@ -442,9 +830,11 @@
     $('#subtitle').value = '';
     $('#message').value = '';
     $('#signature').value = '';
-    $('#template').value = state.template;
+    syncTemplateRadios();
     $$('input[name="filter"]').forEach(function (r) { r.checked = r.value === state.filter; });
     $$('input[name="pagesize"]').forEach(function (r) { r.checked = r.value === state.pageSize; });
+    $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === state.theme; });
+    setTheme(state.theme);
     var photoInput = $('#photo-input');
     if (photoInput) photoInput.value = '';
     syncFactYear(true);
@@ -454,6 +844,134 @@
     applyPhoto();
     photoStatus('');
     showToast('Sample restored — local draft cleared.');
+  }
+
+  /* ------------------------------------------------------------------------
+     One-click editions (sidebar presets, quick year picker, URL deep links)
+     ------------------------------------------------------------------------ */
+  function clearTemplateCopy() {
+    state.subtitle = '';
+    state.message = '';
+    state.signature = '';
+    state.caption = '';
+    state.overrides = {};
+    var sub = $('#subtitle'); if (sub) sub.value = '';
+    var msg = $('#message'); if (msg) msg.value = '';
+    var sig = $('#signature'); if (sig) sig.value = '';
+  }
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return false;
+    state.name = p.name;
+    state.birthDate = p.birthDate;
+    state.template = p.template;
+    state.theme = p.theme;
+    clearTemplateCopy();
+    $('#name').value = state.name;
+    $('#birthdate').value = state.birthDate;
+    syncTemplateRadios();
+    $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === state.theme; });
+    setTheme(state.theme);
+    syncFactYear(true);
+    renderCopy();
+    updateMessageCount();
+    scheduleSaveDraft(0);
+    showToast('Preset loaded — change the name and date to make it yours.');
+    return true;
+  }
+
+  function applyQuickYear(year, opts) {
+    opts = opts || {};
+    var y = parseInt(year, 10);
+    if (!(y >= 1900 && y <= 2100)) return false;
+    var parsed = parseISODate(state.birthDate) || { m: 6, d: 14 };
+    state.birthDate = y + '-' + pad2(parsed.m) + '-' + pad2(parsed.d);
+    if (!opts.keepTemplate) state.template = 'birthday';
+    clearTemplateCopy();
+    $('#birthdate').value = state.birthDate;
+    syncTemplateRadios();
+    syncFactYear(true);
+    renderCopy();
+    updateMessageCount();
+    if (!opts.silent) {
+      scheduleSaveDraft(0);
+      showToast('Loaded the ' + y + ' edition — verified facts filled in.');
+    }
+    return true;
+  }
+
+  /* ------------------------------------------------------------------------
+     Date → verified pack action bar (one-click fill / nearby years)
+     ------------------------------------------------------------------------ */
+  function nearestCoveredYears(year, count) {
+    var years = Object.keys(FACT_PACKS).map(function (k) { return parseInt(k, 10); });
+    years.sort(function (a, b) {
+      var da = Math.abs(a - year), db = Math.abs(b - year);
+      if (da !== db) return da - db;
+      return a - b;
+    });
+    return years.slice(0, count || 2);
+  }
+
+  function packHasEdits(year) {
+    var pack = FACT_PACKS[year];
+    if (!pack) return false;
+    return FACT_FIELDS.some(function (f) {
+      if (!Object.prototype.hasOwnProperty.call(state.overrides, f)) return false;
+      return String(state.overrides[f]).trim() !== String(pack[f] || '').trim();
+    });
+  }
+
+  function updateDateAction() {
+    var host = $('#date-action');
+    if (!host) return;
+    var parsed = parseISODate(state.birthDate);
+    host.textContent = '';
+    if (!parsed) {
+      host.hidden = true;
+      host.className = 'date-action';
+      return;
+    }
+    var year = parsed.y;
+    host.hidden = false;
+    if (FACT_PACKS[year]) {
+      var edited = packHasEdits(year);
+      host.className = 'date-action is-covered' + (edited ? ' is-edited' : '');
+      var msg = document.createElement('p');
+      msg.className = 'date-action-msg';
+      msg.textContent = edited
+        ? 'You’ve edited the ' + year + ' edition — restore the verified version?'
+        : 'Verified ' + year + ' headlines & sports are ready to fill.';
+      host.appendChild(msg);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'date-fill-btn' + (edited ? ' is-refill' : '');
+      btn.dataset.fillYear = String(year);
+      btn.textContent = (edited ? 'Restore ' : 'Fill ') + year + ' verified headlines & sports →';
+      host.appendChild(btn);
+    } else {
+      host.className = 'date-action is-missing';
+      var m = document.createElement('p');
+      m.className = 'date-action-msg';
+      m.textContent = 'No verified pack for ' + year + ' yet — edit cards below or jump to a nearby year';
+      host.appendChild(m);
+      var row = document.createElement('div');
+      row.className = 'date-near-row';
+      var lbl = document.createElement('span');
+      lbl.className = 'date-near-label';
+      lbl.textContent = 'Nearby:';
+      row.appendChild(lbl);
+      nearestCoveredYears(year, 2).forEach(function (y) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'date-near-btn';
+        b.dataset.nearYear = String(y);
+        b.textContent = y + ' edition';
+        row.appendChild(b);
+      });
+      host.appendChild(row);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -525,6 +1043,8 @@
       case 'num-stamp':
       case 'num-wage':
         return '—';
+      case 'sports':
+        return 'Add a sports highlight from ' + y + '…';
       default:
         return '';
     }
@@ -586,6 +1106,7 @@
       }
     }
     updateResetButton();
+    updateDateAction();
   }
 
   function updateResetButton() {
@@ -609,11 +1130,13 @@
     var ctx = getContext();
     var tpl = TEMPLATES[state.template] || TEMPLATES.day;
 
+    var occ = tpl.occasion(ctx);
     setText($('#dateline-born'), ctx.valid ? 'BORN: ' + ctx.weekday + ', ' + ctx.monthName + ' ' + ctx.day + ', ' + ctx.year : 'BORN: —');
-    setText($('#dateline-occasion'), ctx.valid ? 'CELEBRATING: ' + ctx.ageText : 'CELEBRATING: A LIFE');
+    setText($('#dateline-center'), tpl.datelineMid);
+    setText($('#dateline-occasion'), ctx.valid ? tpl.dateline(ctx) : 'CELEBRATING: A LIFE');
     setText($('#kicker-text'), tpl.kicker);
     setText($('#headline'), tpl.headline(ctx));
-    setText($('#byline-name'), ctx.valid ? ctx.name + ' · ' + ctx.ageText : ctx.name);
+    setText($('#byline-name'), ctx.valid ? ctx.name + ' · ' + occ : ctx.name);
 
     setText($('#subhead'), state.subtitle.trim() ? state.subtitle : tpl.subtitle(ctx));
     setText($('#editorial-body'), state.message.trim() ? state.message : tpl.message(ctx));
@@ -626,7 +1149,7 @@
     var chipWeekday = $('#chip-weekday');
     var chipAge = $('#chip-age');
     if (chipWeekday) chipWeekday.textContent = ctx.valid ? 'Born on a ' + ctx.weekday : 'Choose a birth date';
-    if (chipAge) chipAge.textContent = ctx.valid ? ctx.ageText : '—';
+    if (chipAge) chipAge.textContent = ctx.valid ? occ : '—';
 
     setText($('#life-age'), ctx.age !== null ? String(ctx.age) : '—');
     setText($('#life-weekday'), ctx.weekday || '—');
@@ -634,7 +1157,7 @@
     setText($('#life-edition'), ctx.year ? '00' + ctx.year : '————');
 
     var summary = $('#editor-summary');
-    if (summary) summary.textContent = ctx.name + ' · ' + (ctx.valid ? ctx.ageText : 'Birthday') + ' · ' + (ctx.year || '—');
+    if (summary) summary.textContent = ctx.name + ' · ' + (ctx.valid ? occ : tpl.label) + ' · ' + (ctx.year || '—');
 
     fitHeadline();
   }
@@ -818,6 +1341,7 @@
     if (FACT_FIELDS.indexOf(field) !== -1) {
       state.overrides[field] = text;
       updateResetButton();
+      updateDateAction();
     } else if (field === 'subtitle') {
       state.subtitle = text;
       var sub = $('#subtitle');
@@ -840,6 +1364,7 @@
       state.overrides[field] = trimmed;
       el.textContent = trimmed;
       updateResetButton();
+      updateDateAction();
     } else if (COPY_FIELDS.indexOf(field) !== -1) {
       var value = field === 'message' ? text.replace(/[ \t]+\n/g, '\n').trim() : text.trim();
       if (field === 'subtitle') state.subtitle = value;
@@ -924,6 +1449,21 @@
     if (rounded === lastScale) return;
     lastScale = rounded;
     document.documentElement.style.setProperty('--scale', String(rounded));
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme presets — pure CSS variables + light texture, applied to <html>.
+     ------------------------------------------------------------------------ */
+  function setTheme(key) {
+    if (!THEMES[key]) key = 'classic';
+    state.theme = key;
+    document.documentElement.dataset.theme = key;
+    var st = $('#stage-theme');
+    if (st) st.textContent = THEMES[key].label;
+    $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === key; });
+    fitHeadline();
+    lastScale = -1;
+    computeScale();
   }
 
   function updateTopbarVar() {
@@ -1030,7 +1570,6 @@
   function bindForm() {
     var nameInput = $('#name');
     var dateInput = $('#birthdate');
-    var templateSelect = $('#template');
     var subtitleInput = $('#subtitle');
     var messageInput = $('#message');
     var signatureInput = $('#signature');
@@ -1050,10 +1589,14 @@
       scheduleRender(true);
       scheduleSaveDraft();
     });
-    templateSelect.addEventListener('change', function () {
-      state.template = templateSelect.value;
-      scheduleRender(false);
-      scheduleSaveDraft();
+    $$('input[name="template"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        state.template = radio.value;
+        scheduleRender(false);
+        scheduleSaveDraft();
+        showToast('Occasion: ' + TEMPLATES[radio.value].label);
+      });
     });
 
     subtitleInput.addEventListener('input', function () {
@@ -1091,9 +1634,57 @@
       });
     });
 
+    $$('input[name="theme"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (!radio.checked) return;
+        setTheme(radio.value);
+        scheduleRender(true);
+        scheduleSaveDraft();
+        showToast('Theme: ' + THEMES[radio.value].label);
+      });
+    });
+
     // Reset to the prefilled sample and clear the local draft
     var resetBtn = $('#reset-sample');
     if (resetBtn) resetBtn.addEventListener('click', resetSample);
+
+    // One-click edition presets
+    $$('#quick-grid [data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyPreset(btn.dataset.preset);
+      });
+    });
+    $$('#year-chips [data-quick-year]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyQuickYear(btn.dataset.quickYear, { keepTemplate: true });
+      });
+    });
+
+    // Date action bar: one-click fill / nearby-year jump
+    var dateAction = $('#date-action');
+    if (dateAction) {
+      dateAction.addEventListener('click', function (e) {
+        var fillBtn = e.target.closest('[data-fill-year]');
+        if (fillBtn) {
+          var fy = fillBtn.dataset.fillYear;
+          state.overrides = {};
+          renderFacts();
+          scheduleSaveDraft(0);
+          showToast('Filled the verified ' + fy + ' headlines & sports.');
+          return;
+        }
+        var nearBtn = e.target.closest('[data-near-year]');
+        if (nearBtn) {
+          var ny = nearBtn.dataset.nearYear;
+          var nd = parseISODate(state.birthDate) || { m: 6, d: 14 };
+          state.birthDate = ny + '-' + pad2(nd.m) + '-' + pad2(nd.d);
+          dateInput.value = state.birthDate;
+          scheduleRender(true);
+          scheduleSaveDraft();
+          showToast('Jumped to the ' + ny + ' edition.');
+        }
+      });
+    }
 
     // Photo upload
     var photoInput = $('#photo-input');
@@ -1219,6 +1810,7 @@
     state.name = sampleDefaults.name;
     state.birthDate = sampleDefaults.birthDate;
     state.template = sampleDefaults.template;
+    state.theme = sampleDefaults.theme;
     state.filter = sampleDefaults.filter;
     state.pageSize = sampleDefaults.pageSize;
     var draft = readDraft();
@@ -1227,14 +1819,50 @@
     collapsed = window.innerWidth <= 980;
 
     captureRef();
+    setTheme(state.theme);
     bindForm();
     bindUnlock();
     bindEditorToggle();
     bindPaperEditables();
     bindViewport();
 
+    // URL deep links: ?year=1986 or ?occasion=retirement (and combined)
+    var deepLinkApplied = false;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var occKey = params.get('occasion');
+      var yrRaw = params.get('year');
+      if (occKey && PRESETS[occKey]) {
+        var dp = PRESETS[occKey];
+        state.name = dp.name;
+        state.birthDate = dp.birthDate;
+        state.template = dp.template;
+        state.theme = dp.theme;
+        clearTemplateCopy();
+        $('#name').value = state.name;
+        $('#birthdate').value = state.birthDate;
+        syncTemplateRadios();
+        $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === state.theme; });
+        setTheme(state.theme);
+        deepLinkApplied = true;
+      }
+      if (yrRaw && /^\d{4}$/.test(yrRaw)) {
+        var yrNum = parseInt(yrRaw, 10);
+        if (yrNum >= 1900 && yrNum <= 2100) {
+          var parsedNow = parseISODate(state.birthDate) || { m: 6, d: 14 };
+          state.birthDate = yrNum + '-' + pad2(parsedNow.m) + '-' + pad2(parsedNow.d);
+          if (!occKey || !PRESETS[occKey]) state.template = 'birthday';
+          clearTemplateCopy();
+          $('#birthdate').value = state.birthDate;
+          syncTemplateRadios();
+          deepLinkApplied = true;
+        }
+      }
+      if (deepLinkApplied) scheduleSaveDraft(0);
+    } catch (err) { /* ignore malformed URLs */ }
+
     syncFactYear(true);
-    if (restoredOverrides) {
+    if (restoredOverrides && !deepLinkApplied) {
       state.overrides = restoredOverrides;
       renderFacts();
     }
