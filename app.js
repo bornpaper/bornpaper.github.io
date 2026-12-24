@@ -1452,12 +1452,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     Theme presets — pure CSS variables + light texture, applied to <html>.
+     Theme presets — pure CSS variables + light texture, applied to the .paper preview only.
      ------------------------------------------------------------------------ */
   function setTheme(key) {
+    delete document.documentElement.dataset.theme;
     if (!THEMES[key]) key = 'classic';
     state.theme = key;
-    document.documentElement.dataset.theme = key;
+    var paperEl = document.getElementById('paper');
+    if (paperEl) paperEl.dataset.theme = key;
     var st = $('#stage-theme');
     if (st) st.textContent = THEMES[key].label;
     $$('input[name="theme"]').forEach(function (r) { r.checked = r.value === key; });
