@@ -1,0 +1,1 @@
+var e=!0,t="$2.99",o="Remove watermark \xB7 $2.99 one-time",i="Payment checkout launching soon \u2014 watermark preview is free right now",r="https://buy.stripe.com/eVq3cx3USeRA6N57iIefC01",n=!1,h=3,a=[1900,2026],c="06-14";export{e as a,t as b,o as c,i as d,r as e,n as f,h as g,a as h,c as i};

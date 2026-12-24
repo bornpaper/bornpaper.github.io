@@ -1,0 +1,4 @@
+# ads.txt — BornPaper (bornpaper.github.io)
+# PLACEHOLDER: no AdSense publisher ID has been approved yet. Do not invent one.
+# When AdSense is approved, replace the comment line below with your real record:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

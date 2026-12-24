@@ -1,0 +1,1 @@
+import{a as o,e,f as n}from"./c-IN2WLNOC.js";function r(){try{return!!localStorage.getItem("bp:entitlement")}catch{return!1}}var i=()=>!o||r();function f(){if(r())return!0;n&&(window.location.href=e);let t=document.getElementById("soonDialog");return t&&typeof t.showModal=="function"&&t.showModal(),!1}export{r as a,i as b,f as c};
