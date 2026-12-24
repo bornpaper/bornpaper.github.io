@@ -86,7 +86,7 @@ import{a as t,b as i,c as s,d as n,h as p,i as d}from"./c-GWFGIFSE.js";var h={sl
   </div>`,c=`<div class="ygrid">${s(l.yr,a=>`<div>${i(e,`yr.${a}.d`,"span")}<p>${i(e,`yr.${a}.t`)}</p></div>`)}</div>`;return`<article class="paper noir" data-theme="${t(e.theme)}" data-finish="${t(e.finish)}" lang="en">
 <div class="topline"><span>Vol. I \xB7 No. 1</span><span class="mid">${i(e,"issue")} \xB7 ${i(e,"dateLine")}</span><span>Price: Priceless</span></div>
 <header class="mast">
-  <div class="mh">The <b>Silver</b> Noir</div>
+  <div class="mh">${i(e,"masthead")}</div>
   <div class="mh-sub">A keepsake edition in black, white &amp; silver \xB7 BornPaper \xB7 ${i(e,"year")}</div>
 </header>
 <div class="rules"></div>

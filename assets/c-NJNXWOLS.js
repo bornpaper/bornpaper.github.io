@@ -87,7 +87,7 @@ import{a as o,b as a,c as d,d as p,h as c,i as v}from"./c-GWFGIFSE.js";var s=i=>
   <div class="drow grow"><i>${t.sun}</i><div class="dv"><small>Weather</small><b class="txt" data-fit="8">${a(i,"wx")}</b></div></div>`;return`<article class="paper broadsheet" data-theme="${o(i.theme)}" data-finish="${o(i.finish)}" lang="en">
 <div class="top"><span>Vol. I \xB7 No. 1</span><span>${a(i,"issue")}</span><span>${a(i,"dateLine")}</span></div>
 <header class="mast">
-  <div class="mh">The Classic Broadsheet</div>
+  <div class="mh">${a(i,"masthead")}</div>
   <div class="mh-sub">BornPaper Keepsake Edition \xB7 Established ${a(i,"year")} \xB7 Price: Priceless</div>
 </header>
 <h2 class="hl" data-fit="26">${a(i,"headline","span")}</h2>

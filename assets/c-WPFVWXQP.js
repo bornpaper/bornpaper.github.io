@@ -46,7 +46,7 @@ import{a as s,b as i,c as r,h as l,i as p}from"./c-GWFGIFSE.js";var c={slug:"min
     <div><b>${i(a,"fact.wage")}</b><small>Min. wage</small></div>
   </div></div>
 </div>`:"";return`<article class="paper minimal" data-theme="${s(a.theme)}" data-finish="${s(a.finish)}" lang="en">
-<div class="top"><span><b>BornPaper</b> \xB7 ${i(a,"occasion")}</span><span>${i(a,"issue")}</span></div>
+<div class="top"><span><b>${i(a,"masthead")}</b> \xB7 ${i(a,"occasion")}</span><span>${i(a,"issue")}</span></div>
 <div class="date"><span class="yy">${i(a,"year")}</span><span class="md">${s(t.mm)}<i>.</i>${s(t.dd)}</span></div>
 <h2 class="name" data-fit="26">${i(a,"headline","span")}</h2>
 <div class="facts"><span>${i(a,"dateLine")}</span><span>${i(a,"sign")}</span><span>${i(a,"stDoy")}</span>${n.baby?`<span class="babyline">${i(a,"babyLine")}</span>`:""}</div>

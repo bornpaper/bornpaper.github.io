@@ -1,4 +1,4 @@
-import{a as t,b as i,c as o,d as l,h as p,i as d}from"./c-GWFGIFSE.js";var c='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>',g={slug:"pastel",lang:"en",limits:{ev:5,bi:5,yr:2},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
+import{a as t,b as i,c as o,d as l,h as p,i as d}from"./c-GWFGIFSE.js";var c='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg>',m={slug:"pastel",lang:"en",limits:{ev:5,bi:5,yr:2},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
 .paper{background:var(--paper-bg);color:var(--ink);padding:14px}
 .frame{position:absolute;inset:14px;border:1.5px solid var(--rule);opacity:.55;border-radius:28px;pointer-events:none;z-index:1}
 .frame::before{content:"";position:absolute;inset:7px;border:1px solid var(--rule);opacity:.4;border-radius:21px}
@@ -88,7 +88,7 @@ import{a as t,b as i,c as o,d as l,h as p,i as d}from"./c-GWFGIFSE.js";var c='<s
   <div class="top"><span>${i(e,"eyebrow")}</span><span>${i(e,"issue")}</span></div>
   <header class="mast">
     <span class="sp">${c}</span>
-    <div class="mh">The BornPaper Pastel</div>
+    <div class="mh">${i(e,"masthead")}</div>
     <span class="sp big">${c}</span>
   </header>
   <div class="orn"><i></i><b></b><span>${i(e,"dateLine")}</span><b></b><i></i></div>
@@ -118,4 +118,4 @@ import{a as t,b as i,c as o,d as l,h as p,i as d}from"./c-GWFGIFSE.js";var c='<s
   </div>
   <div class="foot"><span class="src">${p}</span></div>
 </div>
-</article>`}};export{g as default};
+</article>`}};export{m as default};

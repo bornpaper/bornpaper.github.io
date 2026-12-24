@@ -58,7 +58,7 @@ import{a as t,b as e,c as s,d as r,i as l}from"./c-GWFGIFSE.js";var c={slug:"mag
     </div>`:"";return`<article class="paper magazine${a.photo?" has-photo":""}" data-theme="${t(a.theme)}" data-finish="${t(a.finish)}" lang="en">
 <div class="cover">${r(a,"","Click to add a photo")}${a.photo?"":`<div class="art" data-y="${p.dd}">${p.mm}</div>`}${a.photo?'<div class="shade"></div>':""}</div>
 <div class="top">
-  <div class="mast">BORN</div>
+  <div class="mast">${e(a,"masthead")}</div>
   <div class="bar"><span>${e(a,"year")} \xB7 ${e(a,"md")}</span><span class="tag">${e(a,"tag")}</span><span>${e(a,"weekday")}</span></div>
 </div>
 <div class="lines" data-list="ev">

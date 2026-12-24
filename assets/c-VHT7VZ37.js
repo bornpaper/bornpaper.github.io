@@ -96,7 +96,7 @@ import{a as s,b as a,c as t,d as n,h as p,i as d}from"./c-GWFGIFSE.js";var v={sl
 <div class="in">
   <div class="topbar"><span class="tag">${a(e,"tag")}</span><span class="date">${a(e,"dateLine")}</span><span class="vol">Vol. I \xB7 No. 1</span></div>
   <header class="mast">
-    <div class="mh">THE BORNPAPER <em>TABLOID</em></div>
+    <div class="mh">${a(e,"masthead")}</div>
     <div class="side">The Day You<br>Were Born</div>
   </header>
   <div class="kickrow"><span class="kick">${a(e,"kicker")}</span><i></i></div>

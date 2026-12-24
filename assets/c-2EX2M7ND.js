@@ -66,7 +66,7 @@ import{a as l,b as e,c as r,d,h as p,i as n}from"./c-GWFGIFSE.js";var g={slug:"g
 </div>`:"";return`<article class="paper gazette" data-theme="${l(i.theme)}" data-finish="${l(i.finish)}" lang="en">
 <div class="ears">
   <div class="ear"><b>Price</b>Priceless<br>Keepsake Edition</div>
-  <div class="mast">The BornPaper Gazette</div>
+  <div class="mast">${e(i,"masthead")}</div>
   <div class="ear"><b>Weather</b>${e(i,"wx")}<span class="src">${t.wxNote}</span></div>
 </div>
 <div class="rule3"></div>
