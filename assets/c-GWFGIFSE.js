@@ -1,4 +1,4 @@
-var p=e=>String(e??"").replace(/[&<>"]/g,r=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[r]),i=(e,r,a="span",t="")=>`<${a}${t?` class="${t}"`:""} data-f="${r}">${p(e.v[r])}</${a}>`,o=(e,r)=>Array.from({length:e},(a,t)=>r(t)).join("");function d(e,r="",a="Click to add a photo"){return`<figure class="ph ${r}" data-photo>${e.photo?`<img src="${e.photo}" alt="" decoding="async" style="object-position:50% ${e.photoY??35}%">`:`<div class="ph-empty"><span class="ph-hint">${a}</span></div>`}</figure>`}var f=`
+var r=e=>String(e??"").replace(/[&<>"]/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[a]),n=(e,a,t="span",i="")=>`<${t}${i?` class="${i}"`:""} data-f="${a}">${r(e.v[a])}</${t}>`,d=(e,a)=>Array.from({length:e},(t,i)=>a(i)).join("");function f(e,a="",t="Click to add a photo",i=!1){if(e.photo)return`<figure class="ph ${a}" data-photo><img src="${e.photo}" alt="" decoding="async" style="object-position:50% ${e.photoY??35}%"></figure>`;let p=e.has?.name?(e.v?.name||"").trim().charAt(0).toUpperCase():"",o=i?`<div class="ph-art" aria-hidden="true">${p?`<span class="ph-mono">${r(p)}</span>`:""}<span class="ph-datestamp"><b>${r(e.v?.mm||"")}\xB7${r(e.v?.dd||"")}</b><i>${r(e.v?.year||"")}</i></span></div>`:"";return`<figure class="ph ${a}" data-photo><div class="ph-empty">${o}<span class="ph-hint">${t}</span></div></figure>`}var s=`
 .paper{
   --paper:#f6f0e4;--paper-hi:#fbf7ee;--paper-deep:#e9dfca;
   --paper-bg:radial-gradient(ellipse at 50% 42%,#f9f4ea 0%,#f6f0e4 52%,#eee5d2 100%);
@@ -96,7 +96,7 @@ var p=e=>String(e??"").replace(/[&<>"]/g,r=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 .paper[data-finish="aged"][data-theme="midnight"]::after{background:radial-gradient(ellipse at 50% 40%,rgba(255,220,150,.12) 0%,rgba(120,90,40,.14) 70%,rgba(0,0,0,.25) 100%);mix-blend-mode:normal}
 .paper[data-finish="aged"][data-theme="emerald"]::after{background:radial-gradient(ellipse at 50% 40%,rgba(255,225,160,.10) 0%,rgba(90,70,30,.16) 70%,rgba(0,0,0,.25) 100%);mix-blend-mode:normal}
 .paper[data-finish="warm"][data-theme="midnight"]::after,.paper[data-finish="warm"][data-theme="emerald"]::after{mix-blend-mode:screen;opacity:.35}
-`,g=`
+`,c=`
 :host{all:initial;display:block}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 .paper{position:relative;width:794px;height:1123px;overflow:hidden;isolation:isolate;
@@ -114,15 +114,25 @@ var p=e=>String(e??"").replace(/[&<>"]/g,r=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 .ph-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% 35%,var(--paper-hi) 0%,var(--paper-deep) 100%)}
 .ph-empty::before{content:"";position:absolute;inset:10px;border:1px solid var(--rule-soft)}
-.ph-hint{font:600 13px/1.4 system-ui,sans-serif;color:var(--ink-soft);border:1px dashed var(--rule-soft);padding:8px 12px;border-radius:4px;background:var(--panel);display:none}
+.ph-hint{font:600 13px/1.4 system-ui,sans-serif;color:var(--ink-soft);border:1px dashed var(--rule-soft);padding:8px 12px;border-radius:4px;background:var(--panel);display:none;position:relative;z-index:2}
 .is-editing .ph-hint{display:block}
+.ph-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ph-mono{font:900 168px/1 'BP Display',Georgia,serif;color:var(--ink);opacity:.09;letter-spacing:-.03em}
+.ph-datestamp{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:104px;height:104px;border-radius:50%;border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:-6px;background:var(--paper-hi);color:var(--ink)}
+.ph-datestamp b{font:900 26px/1 'BP Display',Georgia,serif}
+.ph-datestamp i{font:700 8.5px/1 system-ui,sans-serif;letter-spacing:.24em;font-style:normal;margin-top:5px}
+.is-export .ph-hint{display:none!important}
 .is-editing .ph{cursor:pointer}
 .is-editing [data-f]{cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:1px;transition:outline-color .15s}
 .is-editing [data-f]:hover{outline-color:var(--accent)}
 .is-editing [data-f]:focus{outline:2px solid var(--accent);background:var(--panel)}
 .bp-clean-only{display:none}
 .is-export [data-f]{outline:none!important;background:none!important}
+.is-export .ph-hint{display:none!important}
+.is-ph{color:var(--ink-faint)!important;opacity:.92;font-style:italic}
+.tap-edit{cursor:pointer}
+[data-list]>*{flex-shrink:0}
 .src{font:400 8.5px/1.3 system-ui,sans-serif;letter-spacing:.02em;opacity:.72}
 .kt{font:900 11px/1.1 'BP Display',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;border-bottom:2px solid var(--rule);padding-bottom:5px;margin-bottom:6px;white-space:nowrap}
 @media print{.ph-hint{display:none!important}[data-f]{outline:none!important;background:none!important}:host(.print-free) .paper{transform:scale(.946);transform-origin:top left}}
-`,s="Historical notes: Wikipedia \u201COn this day\u201D (CC BY-SA 4.0) \xB7 Verified year facts: EIA, USPS, U.S. Dept. of Labor, AMPAS, Billboard \xB7 BornPaper keepsake \u2014 not a real newspaper";function c(e,r="sig",a="\u2014 "){if(!e.has?.from)return"";let t=e.has.relation?` <span class="rel">(${i(e,"relation")})</span>`:"";return`<span class="${r}">${a}${i(e,"from")}${t}</span>`}function b(e,r="dedi"){let{has:a}=e;if(!a?.from&&!a?.to)return"";let t=a.to?`Dedicated to ${i(e,"name","b")}`:"",n=a.from?`from ${i(e,"from","b")}${a.relation?` (${i(e,"relation")})`:""}`:"";return`<span class="${r}">${[t,n].filter(Boolean).join(" \xB7 ")}</span>`}export{p as a,i as b,o as c,d,f as e,l as f,g,s as h,c as i,b as j};
+`,g="Historical notes: Wikipedia \u201COn this day\u201D (CC BY-SA 4.0) \xB7 Verified year facts: EIA, USPS, U.S. Dept. of Labor, AMPAS, Billboard \xB7 BornPaper keepsake \u2014 not a real newspaper";function b(e,a="sig",t="\u2014 "){if(!e.has?.from)return"";let i=e.has.relation?` <span class="rel">(${n(e,"relation")})</span>`:"";return`<span class="${a}">${t}${n(e,"from")}${i}</span>`}function m(e,a="dedi"){let{has:t}=e;if(!t?.from&&!t?.to)return"";let i=t.to?`Dedicated to ${n(e,"name","b")}`:"",p=t.from?`from ${n(e,"from","b")}${t.relation?` (${n(e,"relation")})`:""}`:"";return`<span class="${a}">${[i,p].filter(Boolean).join(" \xB7 ")}</span>`}export{r as a,n as b,d as c,f as d,s as e,l as f,c as g,g as h,b as i,m as j};

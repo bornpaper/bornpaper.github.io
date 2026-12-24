@@ -1,4 +1,4 @@
-import{a as t,b as e,c as s,d as r,i as l}from"./c-62WVUSIN.js";var c={slug:"magazine",lang:"en",limits:{ev:3,bi:3,yr:0},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
+import{a as t,b as e,c as s,d as r,i as l}from"./c-GWFGIFSE.js";var c={slug:"magazine",lang:"en",limits:{ev:3,bi:3,yr:0},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
 .paper{--mg-ink:var(--ink);--mg-soft:var(--ink-soft);--mg-rule:var(--rule);--mg-cl:var(--ink-faint);background:var(--paper-bg);color:var(--mg-ink);padding:0}
 .paper.has-photo{--mg-ink:#ffffff;--mg-soft:rgba(255,255,255,.92);--mg-rule:rgba(255,255,255,.72);--mg-cl:rgba(255,255,255,.72)}
 .cover{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 28% 22%,var(--paper-hi) 0%,var(--paper) 46%,var(--paper-deep) 100%)}
@@ -61,14 +61,14 @@ import{a as t,b as e,c as s,d as r,i as l}from"./c-62WVUSIN.js";var c={slug:"mag
   <div class="mast">BORN</div>
   <div class="bar"><span>${e(a,"year")} \xB7 ${e(a,"md")}</span><span class="tag">${e(a,"tag")}</span><span>${e(a,"weekday")}</span></div>
 </div>
-<div class="lines">
-  ${s(o.ev,i=>`<div class="cl"><span class="k">On This Day</span>${e(a,`ev.${i}.y`,"span","y")}${e(a,`ev.${i}.t`,"span","t")}</div>`)}
+<div class="lines" data-list="ev">
+  ${s(o.ev,i=>`<div class="cl" data-item="ev.${i}"><span class="k">On This Day</span>${e(a,`ev.${i}.y`,"span","y")}${e(a,`ev.${i}.t`,"span","t")}</div>`)}
 </div>
 <div class="side">
   <div>${e(a,"stDays","span","big")}<small>${e(a,"stDaysLabel")}</small></div>
   <div>${e(a,"stNext","span","big")}<small>${e(a,"stNextLabel")}</small></div>
   <div><span class="big">${e(a,"sign")}</span><small>${e(a,"weekday")} \xB7 ${e(a,"issue")}</small></div>
-  <div class="bi" data-fit="9"><small style="margin-bottom:4px">Born on This Day</small>${s(o.bi,i=>`<div><b>${e(a,`bi.${i}.y`,"span","by")}${e(a,`bi.${i}.n`)}</b></div>`)}</div>
+  <div class="bi" data-list="bi" data-fit="9"><small style="margin-bottom:4px">Born on This Day</small>${s(o.bi,i=>`<div><b>${e(a,`bi.${i}.y`,"span","by")}${e(a,`bi.${i}.n`)}</b></div>`)}</div>
   ${d}
 </div>
 <div class="bottom">

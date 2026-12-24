@@ -1,4 +1,4 @@
-import{a as l,b as e,c as r,d,h as p,i as n}from"./c-62WVUSIN.js";var g={slug:"gazette",lang:"en",limits:{ev:5,bi:6,yr:4},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
+import{a as l,b as e,c as r,d,h as p,i as n}from"./c-GWFGIFSE.js";var g={slug:"gazette",lang:"en",limits:{ev:5,bi:6,yr:4},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
 .paper{padding:28px 34px 20px;font-size:13px}
 .ears{display:grid;grid-template-columns:128px 1fr 128px;align-items:center;gap:12px}
 .ear{border:1px solid var(--rule);padding:6px 8px;font-size:10px;line-height:1.35;text-align:center;height:66px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:var(--ink-body)}
@@ -49,12 +49,12 @@ import{a as l,b as e,c as r,d,h as p,i as n}from"./c-62WVUSIN.js";var g={slug:"g
 .note .sig{font:700 11px/1.2 'BP Display',serif;text-align:right;margin-top:3px;color:var(--ink)}
 .foot{display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--rule);margin-top:6px;padding-top:4px;white-space:nowrap;overflow:hidden}
 .foot .src{overflow:hidden;text-overflow:ellipsis;line-height:1.25}
-`,render(i){let{v:s,counts:o,has:t}=i,c=t.pack?`
+`,render(i){let{v:t,counts:s,has:o}=i,c=o.pack?`
 <div class="facts">
   <div class="fact"><div class="kt">On the Field</div><p class="ft" data-fit="8.5">${e(i,"fact.sports")}</p></div>
   <div class="fact"><div class="kt">Screen &amp; Sound</div>
-    <p class="fl" data-fit="8"><b>${e(i,"fact.movie")}</b> \u2014 ${l(s["fact.movieShort"]||"")}</p>
-    <p class="fl" data-fit="8"><b>\u201C${e(i,"fact.song")}\u201D</b> \u2014 ${l(s["fact.songShort"]||"")}</p>
+    <p class="fl" data-fit="8"><b>${e(i,"fact.movie")}</b> \u2014 ${l(t["fact.movieShort"]||"")}</p>
+    <p class="fl" data-fit="8"><b>\u201C${e(i,"fact.song")}\u201D</b> \u2014 ${l(t["fact.songShort"]||"")}</p>
   </div>
   <div class="fact"><div class="kt">What Things Cost</div>
     <div class="prices-row">
@@ -67,19 +67,19 @@ import{a as l,b as e,c as r,d,h as p,i as n}from"./c-62WVUSIN.js";var g={slug:"g
 <div class="ears">
   <div class="ear"><b>Price</b>Priceless<br>Keepsake Edition</div>
   <div class="mast">The BornPaper Gazette</div>
-  <div class="ear"><b>Weather</b>${e(i,"wx")}<span class="src">${s.wxNote}</span></div>
+  <div class="ear"><b>Weather</b>${e(i,"wx")}<span class="src">${t.wxNote}</span></div>
 </div>
 <div class="rule3"></div>
 <div class="dl"><span>Vol. I \xB7 No. 1</span>${e(i,"dateLine")}${e(i,"issue")}</div>
 <h2 class="hl" data-fit="28">${e(i,"headline","span")}</h2>
 <p class="sub" data-fit="10">${e(i,"subhead")}</p>
 <div class="grid">
-  <div class="col lead">${d(i,"","Click to add a photo")}<div class="cap">${e(i,"name")} \xB7 ${e(i,"place")}</div>${t.baby?`<div class="cap babyline">${e(i,"babyLine")}</div>`:""}<div class="body" data-fit="9.5">${e(i,"lead")}</div></div>
-  <div class="col"><div class="kt">On This Day</div><ul class="list" data-fit="8.5">${r(o.ev,a=>`<li>${e(i,`ev.${a}.y`,"span","y")}${e(i,`ev.${a}.t`)}</li>`)}</ul></div>
+  <div class="col lead">${d(i,"","Click to add a photo",!0)}<div class="cap">${e(i,"name")} \xB7 ${e(i,"place")}</div>${o.baby?`<div class="cap babyline">${e(i,"babyLine")}</div>`:""}<div class="body" data-fit="9.5">${e(i,"lead")}</div></div>
+  <div class="col"><div class="kt">On This Day</div><ul class="list" data-list="ev" data-fit="8.5">${r(s.ev,a=>`<li data-item="ev.${a}">${e(i,`ev.${a}.y`,"span","y")}${e(i,`ev.${a}.t`)}</li>`)}</ul></div>
 </div>${c}
 <div class="lower">
-  <div class="col"><div class="kt">Born on This Day</div><ul class="list" data-fit="8.5">${r(o.bi,a=>`<li>${e(i,`bi.${a}.y`,"span","y")}${e(i,`bi.${a}.n`,"span","n")}, ${e(i,`bi.${a}.d`)}</li>`)}</ul></div>
-  <div class="col"><div class="kt">The Year ${e(i,"year")} in Brief</div><ul class="list" data-fit="8.5">${r(o.yr,a=>`<li>${e(i,`yr.${a}.d`,"span","y")}${e(i,`yr.${a}.t`)}</li>`)}</ul></div>
+  <div class="col"><div class="kt">Born on This Day</div><ul class="list" data-list="bi" data-fit="8.5">${r(s.bi,a=>`<li>${e(i,`bi.${a}.y`,"span","y")}${e(i,`bi.${a}.n`,"span","n")}, ${e(i,`bi.${a}.d`)}</li>`)}</ul></div>
+  <div class="col"><div class="kt">The Year ${e(i,"year")} in Brief</div><ul class="list" data-list="yr" data-fit="8.5">${r(s.yr,a=>`<li data-item="yr.${a}">${e(i,`yr.${a}.d`,"span","y")}${e(i,`yr.${a}.t`)}</li>`)}</ul></div>
   <div class="col"><div class="kt">By the Numbers</div>
     <div class="nums">
       <div><b>${e(i,"stDays")}</b><small>${e(i,"stDaysLabel")}</small></div>

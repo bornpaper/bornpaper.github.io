@@ -1,4 +1,4 @@
-import{a,b as i,c as r,d as s,j as p}from"./c-62WVUSIN.js";var f={slug:"card",lang:"en",gift:!0,limits:{ev:3,bi:0,yr:0},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
+import{a,b as i,c as r,d as s,j as p}from"./c-GWFGIFSE.js";var f={slug:"card",lang:"en",gift:!0,limits:{ev:3,bi:0,yr:0},fields:["occasion","name","date","time","place","headline","photo","to","from","relation","message"],css:`
 .paper{background:var(--paper-bg);color:var(--ink);padding:34px}
 .frame{position:absolute;inset:28px;border:1.5px solid var(--accent);outline:1px solid var(--accent);outline-offset:-9px;pointer-events:none;z-index:1}
 .frame i{position:absolute;width:28px;height:28px;border:3px solid var(--accent);background:var(--paper)}
@@ -53,7 +53,7 @@ import{a,b as i,c as r,d as s,j as p}from"./c-62WVUSIN.js";var f={slug:"card",la
   <div class="msg" data-fit="12">${i(e,"message","span")}</div>
   ${p(e)}
   <div class="mini"><h3>On This Day, ${i(e,"mds")}</h3>
-    <ul data-fit="9.5">${r(l.ev,o=>`<li>${i(e,`ev.${o}.y`,"span","y")}${i(e,`ev.${o}.t`)}</li>`)}</ul>${d}
+    <ul data-list="ev" data-fit="9.5">${r(l.ev,o=>`<li data-item="ev.${o}">${i(e,`ev.${o}.y`,"span","y")}${i(e,`ev.${o}.t`)}</li>`)}</ul>${d}
     <div class="nums"><span>${i(e,"stDaysLabel")}<b>${i(e,"stDays")}</b></span><span>${i(e,"stNextLabel")}<b>${i(e,"stNext")}</b></span><span>${i(e,"sign")}</span></div>
   </div>
   <div class="sign"><div class="who"><b>${i(e,"from")}${n.relation?` <span class="rel">(${i(e,"relation")})</span>`:""}</b><small>With love \xB7 signature</small></div></div>

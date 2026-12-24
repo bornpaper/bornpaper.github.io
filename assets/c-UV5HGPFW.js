@@ -1,4 +1,4 @@
-import{a as e,b as i,c as r,h as p,i as l}from"./c-62WVUSIN.js";var c={slug:"minimal",lang:"en",limits:{ev:4,bi:4,yr:0},fields:["occasion","name","date","headline","to","from","relation","message"],css:`
+import{a as s,b as i,c as r,h as l,i as p}from"./c-GWFGIFSE.js";var c={slug:"minimal",lang:"en",limits:{ev:4,bi:4,yr:0},fields:["occasion","name","date","headline","to","from","relation","message"],css:`
 .paper{background:var(--paper-bg);color:var(--ink);padding:56px 68px 34px}
 .top{display:flex;justify-content:space-between;gap:16px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.3em;color:var(--ink-faint);text-transform:uppercase;white-space:nowrap}
 .top b{color:var(--accent);font-weight:800}
@@ -39,27 +39,27 @@ import{a as e,b as i,c as r,h as p,i as l}from"./c-62WVUSIN.js";var c={slug:"min
 `,render(a){let{v:t,counts:o,has:n}=a,d=n.pack?`
 <div class="yearfacts">
   <div><h4>On the Field \xB7 ${i(a,"year")}</h4><p data-fit="9">${i(a,"fact.sports")}</p></div>
-  <div><h4>Best Picture &amp; No. 1 Song</h4><p data-fit="9"><b>${i(a,"fact.movie")}</b> \u2014 ${e(t["fact.movieShort"]||"")}</p><p style="margin-top:3px" data-fit="9"><b>\u201C${i(a,"fact.song")}\u201D</b> \u2014 ${e(t["fact.songShort"]||"")}</p></div>
+  <div><h4>Best Picture &amp; No. 1 Song</h4><p data-fit="9"><b>${i(a,"fact.movie")}</b> \u2014 ${s(t["fact.movieShort"]||"")}</p><p style="margin-top:3px" data-fit="9"><b>\u201C${i(a,"fact.song")}\u201D</b> \u2014 ${s(t["fact.songShort"]||"")}</p></div>
   <div><h4>What Things Cost</h4><div class="yf-prices">
     <div><b>${i(a,"fact.gas")}</b><small>Gas / gal</small></div>
     <div><b>${i(a,"fact.stamp")}</b><small>Stamp</small></div>
     <div><b>${i(a,"fact.wage")}</b><small>Min. wage</small></div>
   </div></div>
-</div>`:"";return`<article class="paper minimal" data-theme="${e(a.theme)}" data-finish="${e(a.finish)}" lang="en">
+</div>`:"";return`<article class="paper minimal" data-theme="${s(a.theme)}" data-finish="${s(a.finish)}" lang="en">
 <div class="top"><span><b>BornPaper</b> \xB7 ${i(a,"occasion")}</span><span>${i(a,"issue")}</span></div>
-<div class="date"><span class="yy">${i(a,"year")}</span><span class="md">${e(t.mm)}<i>.</i>${e(t.dd)}</span></div>
+<div class="date"><span class="yy">${i(a,"year")}</span><span class="md">${s(t.mm)}<i>.</i>${s(t.dd)}</span></div>
 <h2 class="name" data-fit="26">${i(a,"headline","span")}</h2>
 <div class="facts"><span>${i(a,"dateLine")}</span><span>${i(a,"sign")}</span><span>${i(a,"stDoy")}</span>${n.baby?`<span class="babyline">${i(a,"babyLine")}</span>`:""}</div>
 <hr class="rule">
 <div class="cols">
-  <section><h3>On This Day, ${i(a,"mds")}</h3><ul data-fit="9">${r(o.ev,s=>`<li>${i(a,`ev.${s}.y`,"span","y")}${i(a,`ev.${s}.t`)}</li>`)}</ul></section>
-  <section><h3>Born on This Day</h3><ul data-fit="9">${r(o.bi,s=>`<li>${i(a,`bi.${s}.y`,"span","y")}${i(a,`bi.${s}.n`,"span","n")}${i(a,`bi.${s}.d`)}</li>`)}</ul></section>
+  <section><h3>On This Day, ${i(a,"mds")}</h3><ul data-list="ev" data-fit="9">${r(o.ev,e=>`<li data-item="ev.${e}">${i(a,`ev.${e}.y`,"span","y")}${i(a,`ev.${e}.t`)}</li>`)}</ul></section>
+  <section><h3>Born on This Day</h3><ul data-list="bi" data-fit="9">${r(o.bi,e=>`<li>${i(a,`bi.${e}.y`,"span","y")}${i(a,`bi.${e}.n`,"span","n")}${i(a,`bi.${e}.d`)}</li>`)}</ul></section>
 </div>${d}
 <div class="stats">
   <div><b>${i(a,"stDays")}</b><small>${i(a,"stDaysLabel")}</small></div>
   <div><b>${i(a,"stNext")}</b><small>${i(a,"stNextLabel")}</small></div>
   <div><b>${i(a,"stDoy")}</b><small>${i(a,"sign")}</small></div>
 </div>
-<div class="msg">${a.has.to?`<div class="to">To ${i(a,"to")}</div>`:""}<div class="mm" data-fit="12">${i(a,"message")}</div>${l(a,"sig","\u2014 ")}</div>
-<div class="src">${p}</div>
+<div class="msg">${a.has.to?`<div class="to">To ${i(a,"to")}</div>`:""}<div class="mm" data-fit="12">${i(a,"message")}</div>${p(a,"sig","\u2014 ")}</div>
+<div class="src">${l}</div>
 </article>`}};export{c as default};
