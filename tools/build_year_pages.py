@@ -311,8 +311,8 @@ def build_year_page(year: int, pack: dict[str, str], years: list[int]) -> str:
   <link rel="preload" href="../../assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/OldStandard-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/UnifrakturCook-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles/fonts.css">
-  <link rel="stylesheet" href="../../styles/year.css">
+  <link rel="stylesheet" href="../../styles/fonts.css?v=20261224b">
+  <link rel="stylesheet" href="../../styles/year.css?v=20261224b">
   <script type="application/ld+json">
 {ld_json}
   </script>
